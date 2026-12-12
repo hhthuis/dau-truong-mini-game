@@ -1,0 +1,28 @@
+.m4-stat { font-weight: 800; color: var(--text-secondary); margin: 0 0 14px; text-align: center; }
+.m4-help { color: var(--text-muted); font-size: .86rem; margin: 14px 0 0; text-align: center; }
+.m4-tube:focus-visible,.m4-jigsaw-piece:focus-visible,.m4-jigsaw-slot:focus-visible,.m4-block:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.m4-tubes { display: grid; grid-template-columns: repeat(auto-fit,minmax(62px,1fr)); gap: 12px; max-width: 670px; margin: auto; }
+.m4-tube { background: transparent; color: var(--text-primary); border: 0; min-height: 150px; cursor: pointer; display: grid; justify-items: center; gap: 3px; }
+.m4-tube-glass { position: relative; width: 60px; height: 116px; border: 4px solid #9ddce8; border-top: 0; border-radius: 0 0 18px 18px; overflow: hidden; background: #152f4f55; box-shadow: inset 0 0 10px #fff7; }
+.m4-tube--selected .m4-tube-glass { border-color: #f9cf5b; transform: translateY(-8px); filter: drop-shadow(0 0 8px #f9cf5b); }
+.m4-liquid { position: absolute; height: 30%; left: 0; right: 0; display: grid; place-items: center; color: #17223f; font-size: 1.1rem; border-top: 2px solid #fff8; }
+.m4-tube-number { font-size: .76rem; font-weight: 800; }
+.m4-jigsaw-board { display: grid; width: min(100%,420px); aspect-ratio: 1; margin: auto; border: 3px solid #af8bf6; border-radius: 10px; background: #272048; }
+.m4-jigsaw-reference { display: flex; align-items: center; justify-content: center; gap: 9px; color: var(--text-secondary); font-size: .78rem; font-weight: 800; margin-bottom: 12px; }
+.m4-jigsaw-reference img { width: 72px; height: 72px; border: 2px solid #af8bf6; border-radius: 8px; }
+.m4-jigsaw-slot { position: relative; min-width: 0; min-height: 0; border: 1px dashed #ffffff70; padding: 0; background: #ffffff0c; overflow: visible; cursor: pointer; }
+.m4-jigsaw-slot img { position: absolute; width: 166%; height: 166%; left: -33%; top: -33%; object-fit: fill; pointer-events: none; z-index: 2; }
+.m4-slot-number { color: #ffffffa8; font-size: .72rem; }
+.m4-jigsaw-tray { margin: 12px auto 0; max-width: 620px; display: grid; grid-template-columns: repeat(auto-fill,minmax(52px,1fr)); gap: 8px; max-height: 230px; overflow: auto; padding: 7px; }
+.m4-jigsaw-piece { min-width: 44px; min-height: 44px; aspect-ratio: 1; padding: 0; border: 2px solid #ffffff55; border-radius: 8px; background: #282046; cursor: grab; }
+.m4-jigsaw-piece--selected { border-color: #f9cf5b; box-shadow: 0 0 0 2px #f9cf5b66; }
+.m4-jigsaw-piece img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.m4-block-board { position: relative; width: min(100%,390px); aspect-ratio: 1; margin: auto; border: 4px solid #7d6bbb; border-radius: 12px; background-color: #201b40; background-image: linear-gradient(#ffffff24 1px,transparent 1px),linear-gradient(90deg,#ffffff24 1px,transparent 1px); background-size: 16.6667% 16.6667%; touch-action: none; }
+.m4-block { position: absolute; border: 3px solid #b1d0f1; border-radius: 9px; background: linear-gradient(135deg,#477db6,#244178); color: #fff; font-size: 1.3rem; font-weight: 900; cursor: grab; touch-action: none; }
+.m4-block--hero { background: linear-gradient(135deg,#ffdf66,#ff8d45); color: #392044; border-color: #fff1a1; }
+.m4-block--selected { box-shadow: 0 0 0 3px #fff,0 0 16px #fff8; z-index: 2; }
+.m4-exit { position: absolute; right: -25px; top: 33.333%; height: 16.667%; display: grid; align-items: center; font-size: 1.5rem; color: #f9cf5b; }
+.m4-block-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 15px; }
+.m4-block-controls button { min-width: 44px; min-height: 44px; border: 2px solid #aaa0d4; border-radius: 9px; background: #29224c; color: #fff; font-weight: 900; cursor: pointer; }
+.m4-block-controls button:disabled { opacity: .4; cursor: not-allowed; }
+@media(max-width:390px) { .m4-jigsaw-board,.m4-block-board { width: calc(100% + 24px); margin-left: -12px; } .m4-jigsaw-tray { grid-template-columns: repeat(5,minmax(0,1fr)); } .m4-tubes { gap: 8px; } }

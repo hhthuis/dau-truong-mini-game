@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": "../..",
+    "paths": {
+      "@game/protocol": ["packages/protocol/src/index.ts"]
+    },
+    "noEmit": true
+  },
+  "include": ["src"],
+  "exclude": ["src/vendor/tsunagi/**/*.test.ts", "src/vendor/tsunagi/**/*.suite.ts"]
+}

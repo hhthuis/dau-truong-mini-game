@@ -1,0 +1,105 @@
+{
+  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "entries": {
+    ".": {
+      "minified": 80516,
+      "gzip": 24294
+    },
+    "./draw": {
+      "minified": 46337,
+      "gzip": 16946
+    },
+    "./play": {
+      "minified": 94842,
+      "gzip": 28573
+    },
+    "./element": {
+      "minified": 795030,
+      "gzip": 255838
+    },
+    "./element/define": {
+      "minified": 795035,
+      "gzip": 255843
+    },
+    "./levels": {
+      "minified": 689774,
+      "gzip": 223682
+    },
+    "./levels-4": {
+      "minified": 7815,
+      "gzip": 2142
+    },
+    "./levels-5": {
+      "minified": 15030,
+      "gzip": 4286
+    },
+    "./levels-6": {
+      "minified": 20682,
+      "gzip": 6012
+    },
+    "./levels-7": {
+      "minified": 27344,
+      "gzip": 8308
+    },
+    "./levels-8": {
+      "minified": 35020,
+      "gzip": 11020
+    },
+    "./levels-9": {
+      "minified": 43792,
+      "gzip": 14178
+    },
+    "./levels-10": {
+      "minified": 26695,
+      "gzip": 8640
+    },
+    "./levels-11": {
+      "minified": 16039,
+      "gzip": 5143
+    },
+    "./levels-12": {
+      "minified": 37979,
+      "gzip": 13302
+    },
+    "./levels-13": {
+      "minified": 44389,
+      "gzip": 13267
+    },
+    "./levels-14": {
+      "minified": 51273,
+      "gzip": 14404
+    },
+    "./levels-15": {
+      "minified": 58707,
+      "gzip": 15206
+    },
+    "./levels-20": {
+      "minified": 51814,
+      "gzip": 18978
+    },
+    "./levels-25": {
+      "minified": 80616,
+      "gzip": 31919
+    },
+    "./levels-30": {
+      "minified": 115813,
+      "gzip": 40022
+    },
+    "./layouts": {
+      "minified": 343109,
+      "gzip": 82598
+    },
+    "./levels-portals": {
+      "minified": 52831,
+      "gzip": 16313
+    },
+    "./marks": {
+      "minified": 19277,
+      "gzip": 1220
+    },
+    "./renumbered": {
+      "minified": 2237,
+      "gzip": 1047
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html, body { overflow: hidden; background: #bcbcbc; }
+    #game { display: block; width: 100%; margin: 0; aspect-ratio: 3 / 2; touch-action: none; }
+  </style>
+  <script src="helpers.js"></script>
+  <script src="intadjoinsqrt2.js"></script>
+  <script src="point.js"></script>
+  <script src="lineSegement.js"></script>
+  <script src="directions.js"></script>
+  <script src="tan.js"></script>
+  <script src="evaluation.js"></script>
+  <script src="tangram.js"></script>
+  <script src="exampleTangrams.js"></script>
+  <script src="serverCommunication.js"></script>
+  <script src="loading.js"></script>
+  <script src="script.js"></script>
+  <script src="game-bridge.js"></script>
+</head>
+<body>
+  <svg id="game" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60" preserveAspectRatio="xMinYMin meet" aria-label="Bàn chơi Tangram">
+    <g id="move" display="none"></g><g id="rotate" display="none"></g>
+  </svg>
+</body>
+</html>

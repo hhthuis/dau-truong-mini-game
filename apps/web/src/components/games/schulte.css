@@ -1,0 +1,104 @@
+.schulte-stage {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  position: relative;
+}
+
+.schulte-toolbar {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  background: var(--bg-surface-elevated);
+}
+
+.schulte-toolbar__title {
+  color: var(--text-muted);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+}
+
+.schulte-mode {
+  color: var(--text-secondary);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.schulte-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.schulte-feature {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  min-height: 30px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.schulte-feature input { accent-color: var(--accent-cyan); }
+
+.schulte-status {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  padding: 0 2px;
+}
+
+.schulte-status strong { color: var(--text-primary); }
+
+.schulte-board {
+  aspect-ratio: 1;
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(var(--schulte-size, 10), minmax(0, 1fr));
+  margin-inline: auto;
+  max-width: 720px;
+  overflow: hidden;
+  padding: 2px;
+  width: 100%;
+  background: var(--bg-surface-subtle);
+}
+
+.schulte-cell {
+  align-items: center;
+  aspect-ratio: 1;
+  background: var(--bg-surface-elevated);
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  font-size: clamp(.58rem, 2.2vw, 1.25rem);
+  font-weight: 900;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  transition: background-color .12s ease, color .12s ease, opacity .12s ease;
+}
+
+.schulte-cell:hover:not(:disabled) { background: var(--accent-cyan); color: #062130; }
+.schulte-cell:focus-visible { outline: 3px solid var(--accent-yellow); outline-offset: -3px; }
+.schulte-cell--traced { background: color-mix(in srgb, var(--accent-emerald) 22%, var(--bg-surface-elevated)); color: var(--text-muted); cursor: default; opacity: .5; }
+.schulte-cell--spin-left { animation: schulte-spin-left 2.2s linear infinite; }
+.schulte-cell--spin-right { animation: schulte-spin-right 2.2s linear infinite; }
+
+@keyframes schulte-spin-left { from { rotate: 0deg; } to { rotate: -360deg; } }
+@keyframes schulte-spin-right { from { rotate: 0deg; } to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .schulte-cell--spin-left, .schulte-cell--spin-right { animation: none; }
+}

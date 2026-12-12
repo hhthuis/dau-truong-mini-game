@@ -1,0 +1,21 @@
+{
+  "name": "unspool",
+  "version": "1.0.0",
+  "description": "Unspool \u2014 slide the arrows free. Endless procedural arrow puzzles (static site + PWA).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "e2e": "node tests/e2e/run.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "check": "npm test && npm run e2e"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "^1.40.0"
+  }
+}

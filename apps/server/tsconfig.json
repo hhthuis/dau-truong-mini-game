@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "baseUrl": "../..",
+    "paths": {
+      "@game/game-rules": ["packages/game-rules/src/index.ts"],
+      "@game/protocol": ["packages/protocol/src/index.ts"]
+    },
+    "noEmit": true
+  },
+  "include": ["src", "../../tests/integration"]
+}

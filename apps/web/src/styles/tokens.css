@@ -1,0 +1,187 @@
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Canvas & Surfaces - Tím than & Indigo phân lớp */
+  --bg-canvas: #13102b;
+  --bg-gradient:
+    radial-gradient(circle at 12% 12%, rgba(108, 75, 244, 0.34) 0%, transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(37, 226, 245, 0.2) 0%, transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(255, 92, 124, 0.14) 0%, transparent 45%),
+    linear-gradient(168deg, #1b1540 0%, #13102b 54%, #0e0b22 100%);
+  --bg-quiet-play: linear-gradient(180deg, #15122e 0%, #100d24 100%);
+
+  --bg-surface: #1f1a44;
+  --bg-surface-elevated: #292358;
+  --bg-surface-subtle: #171336;
+  --bg-surface-hover: #322b69;
+  --bg-input: #141030;
+  --bg-overlay: rgba(9, 7, 22, 0.78);
+
+  /* Borders */
+  --border-subtle: rgba(173, 162, 255, 0.2);
+  --border-strong: rgba(203, 195, 255, 0.38);
+  --border-focus: #25e2f5;
+
+  /* Typography colors */
+  --text-primary: #fbf9ff;
+  --text-secondary: #cdc7f0;
+  --text-muted: #9c94cb;
+  --text-gold: #ffd23f;
+  --text-cyan: #25e2f5;
+  --text-emerald: #2ee59d;
+  --text-on-yellow: #1a1338;
+  --text-on-cyan: #062130;
+  --text-on-dark-accent: #ffffff;
+
+  /* Primary & Secondary Arcade CTAs */
+  --accent-yellow: #ffd23f;
+  --accent-yellow-hover: #ffdd66;
+  --accent-yellow-shadow: #c78c00;
+  --accent-yellow-soft: rgba(255, 210, 63, 0.16);
+
+  --accent-cyan: #25e2f5;
+  --accent-cyan-hover: #5beBFB;
+  --accent-cyan-shadow: #0098b3;
+  --accent-cyan-soft: rgba(37, 226, 245, 0.16);
+
+  /* Supporting Game & Status Colors */
+  --accent-coral: #ff5e7e;
+  --accent-coral-hover: #ff7a95;
+  --accent-coral-shadow: #c2294b;
+  --accent-coral-soft: rgba(255, 94, 126, 0.17);
+
+  --accent-emerald: #2ee59d;
+  --accent-emerald-hover: #54f0b2;
+  --accent-emerald-shadow: #0f9c63;
+  --accent-emerald-soft: rgba(46, 229, 157, 0.16);
+
+  --accent-violet: #a575ff;
+  --accent-violet-hover: #b891ff;
+  --accent-violet-shadow: #6b38cc;
+  --accent-violet-soft: rgba(165, 117, 255, 0.2);
+
+  --accent-amber: #ffa434;
+  --accent-amber-shadow: #c46a00;
+  --accent-amber-soft: rgba(255, 164, 52, 0.18);
+
+  /* Surface 3D button */
+  --btn-surface-bg: #2d2660;
+  --btn-surface-hover: #383075;
+  --btn-surface-shadow: #171238;
+
+  /* Decorative background dots */
+  --bg-dot-color: rgba(255, 255, 255, 0.06);
+
+  /* Card & elevation shadows */
+  --shadow-card: 0 14px 32px rgba(6, 4, 18, 0.42), 0 3px 0 rgba(12, 9, 30, 0.7);
+  --shadow-card-hover: 0 18px 38px rgba(6, 4, 18, 0.55), 0 5px 0 rgba(37, 226, 245, 0.35);
+  --shadow-modal: 0 24px 64px rgba(4, 2, 14, 0.72);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Nền sáng dịu và độ tương phản rõ */
+  --bg-canvas: #eef1ff;
+  --bg-gradient:
+    radial-gradient(circle at 12% 10%, rgba(124, 92, 255, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(0, 194, 224, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(255, 186, 48, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #f6f8ff 0%, #eaeefe 100%);
+  --bg-quiet-play: linear-gradient(180deg, #f2f5ff 0%, #e7ecfb 100%);
+
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f7f8ff;
+  --bg-surface-subtle: #e6ebfc;
+  --bg-surface-hover: #eef1ff;
+  --bg-input: #ffffff;
+  --bg-overlay: rgba(22, 17, 56, 0.54);
+
+  --border-subtle: #CFD7F5;
+  --border-strong: #9DA9DE;
+  --border-focus: #008ca8;
+
+  --text-primary: #19133a;
+  --text-secondary: #433b6e;
+  --text-muted: #645c91;
+  --text-gold: #9e6500;
+  --text-cyan: #006d85;
+  --text-emerald: #097a4d;
+  --text-on-yellow: #19133a;
+  --text-on-cyan: #062130;
+  --text-on-dark-accent: #ffffff;
+
+  --accent-yellow: #ffca28;
+  --accent-yellow-hover: #ffd54f;
+  --accent-yellow-shadow: #c78c00;
+  --accent-yellow-soft: #fff4cc;
+
+  --accent-cyan: #16d6ec;
+  --accent-cyan-hover: #3be0f2;
+  --accent-cyan-shadow: #008FA6;
+  --accent-cyan-soft: #dbf9fd;
+
+  --accent-coral: #f24368;
+  --accent-coral-hover: #ff597c;
+  --accent-coral-shadow: #b51d3e;
+  --accent-coral-soft: #ffe3e9;
+
+  --accent-emerald: #12b978;
+  --accent-emerald-hover: #18cc86;
+  --accent-emerald-shadow: #098252;
+  --accent-emerald-soft: #dcfce9;
+
+  --accent-violet: #7c4dff;
+  --accent-violet-hover: #8f66ff;
+  --accent-violet-shadow: #5326cc;
+  --accent-violet-soft: #ede6ff;
+
+  --accent-amber: #ee8600;
+  --accent-amber-shadow: #b35f00;
+  --accent-amber-soft: #fff0d6;
+
+  --btn-surface-bg: #eef1ff;
+  --btn-surface-hover: #e1e6ff;
+  --btn-surface-shadow: #b8c2ea;
+
+  --bg-dot-color: rgba(54, 42, 122, 0.06);
+
+  --shadow-card: 0 10px 26px rgba(31, 24, 84, 0.09), 0 3px 0 rgba(165, 177, 226, 0.6);
+  --shadow-card-hover: 0 16px 34px rgba(31, 24, 84, 0.14), 0 5px 0 rgba(124, 77, 255, 0.35);
+  --shadow-modal: 0 24px 60px rgba(24, 18, 64, 0.25);
+}
+
+:root {
+  /* Typography */
+  --font-sans: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Border Radii */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --ease-arcade: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-max: 1240px;
+  --touch-min: 44px;
+}

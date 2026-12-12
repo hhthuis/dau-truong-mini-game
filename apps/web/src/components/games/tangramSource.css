@@ -1,0 +1,16 @@
+.tangram-stage {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.tangram-source-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 0;
+  border-radius: 12px;
+  background: #bcbcbc;
+}

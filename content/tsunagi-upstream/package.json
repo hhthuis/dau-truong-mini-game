@@ -1,0 +1,237 @@
+{
+  "name": "@johnmorrisdotca/tsunagi",
+  "version": "1.10.1",
+  "description": "Tsunagi 繋ぎ — Connect-the-pairs line puzzle: seeded layouts, 2,368 hand-checked levels with unique answers, solver, walls, bridges, portals, hexagons and an SVG board. TypeScript, zero dependencies.",
+  "keywords": [
+    "arukone",
+    "big-boards",
+    "browser",
+    "custom-element",
+    "flow-free",
+    "flow-puzzle",
+    "hexagon",
+    "itsutsu",
+    "javascript",
+    "levels",
+    "line-puzzle",
+    "logic-puzzle",
+    "node",
+    "number-link",
+    "numberlink",
+    "path-puzzle",
+    "portals",
+    "puzzle",
+    "puzzle-generator",
+    "puzzle-solver",
+    "seeded-random",
+    "svg",
+    "typescript",
+    "web-component",
+    "zero-dependencies"
+  ],
+  "homepage": "https://johnmorrisdotca.github.io/tsunagi/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/tsunagi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmorrisdotca/tsunagi/issues"
+  },
+  "author": "John Morris",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/element-define.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./draw": {
+      "types": "./dist/draw-entry.d.ts",
+      "import": "./dist/draw-entry.js",
+      "default": "./dist/draw-entry.js"
+    },
+    "./play": {
+      "types": "./dist/play-entry.d.ts",
+      "import": "./dist/play-entry.js",
+      "default": "./dist/play-entry.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js",
+      "default": "./dist/element.js"
+    },
+    "./element/define": {
+      "types": "./dist/element-define.d.ts",
+      "import": "./dist/element-define.js",
+      "default": "./dist/element-define.js"
+    },
+    "./levels": {
+      "types": "./dist/levels.d.ts",
+      "import": "./dist/levels.js",
+      "default": "./dist/levels.js"
+    },
+    "./levels-4": {
+      "types": "./dist/levels/size4.data.d.ts",
+      "import": "./dist/levels/size4.data.js",
+      "default": "./dist/levels/size4.data.js"
+    },
+    "./levels-5": {
+      "types": "./dist/levels/size5.data.d.ts",
+      "import": "./dist/levels/size5.data.js",
+      "default": "./dist/levels/size5.data.js"
+    },
+    "./levels-6": {
+      "types": "./dist/levels/size6.data.d.ts",
+      "import": "./dist/levels/size6.data.js",
+      "default": "./dist/levels/size6.data.js"
+    },
+    "./levels-7": {
+      "types": "./dist/levels/size7.data.d.ts",
+      "import": "./dist/levels/size7.data.js",
+      "default": "./dist/levels/size7.data.js"
+    },
+    "./levels-8": {
+      "types": "./dist/levels/size8.data.d.ts",
+      "import": "./dist/levels/size8.data.js",
+      "default": "./dist/levels/size8.data.js"
+    },
+    "./levels-9": {
+      "types": "./dist/levels/size9.data.d.ts",
+      "import": "./dist/levels/size9.data.js",
+      "default": "./dist/levels/size9.data.js"
+    },
+    "./levels-10": {
+      "types": "./dist/levels/size10.data.d.ts",
+      "import": "./dist/levels/size10.data.js",
+      "default": "./dist/levels/size10.data.js"
+    },
+    "./levels-11": {
+      "types": "./dist/levels/size11.data.d.ts",
+      "import": "./dist/levels/size11.data.js",
+      "default": "./dist/levels/size11.data.js"
+    },
+    "./levels-12": {
+      "types": "./dist/levels/size12.data.d.ts",
+      "import": "./dist/levels/size12.data.js",
+      "default": "./dist/levels/size12.data.js"
+    },
+    "./levels-13": {
+      "types": "./dist/levels/size13.data.d.ts",
+      "import": "./dist/levels/size13.data.js",
+      "default": "./dist/levels/size13.data.js"
+    },
+    "./levels-14": {
+      "types": "./dist/levels/size14.data.d.ts",
+      "import": "./dist/levels/size14.data.js",
+      "default": "./dist/levels/size14.data.js"
+    },
+    "./levels-15": {
+      "types": "./dist/levels/size15.data.d.ts",
+      "import": "./dist/levels/size15.data.js",
+      "default": "./dist/levels/size15.data.js"
+    },
+    "./levels-20": {
+      "types": "./dist/levels/size20.data.d.ts",
+      "import": "./dist/levels/size20.data.js",
+      "default": "./dist/levels/size20.data.js"
+    },
+    "./levels-25": {
+      "types": "./dist/levels/size25.data.d.ts",
+      "import": "./dist/levels/size25.data.js",
+      "default": "./dist/levels/size25.data.js"
+    },
+    "./levels-30": {
+      "types": "./dist/levels/size30.data.d.ts",
+      "import": "./dist/levels/size30.data.js",
+      "default": "./dist/levels/size30.data.js"
+    },
+    "./layouts": {
+      "types": "./dist/levels/layouts.data.d.ts",
+      "import": "./dist/levels/layouts.data.js",
+      "default": "./dist/levels/layouts.data.js"
+    },
+    "./levels-portals": {
+      "types": "./dist/levels/portals.data.d.ts",
+      "import": "./dist/levels/portals.data.js",
+      "default": "./dist/levels/portals.data.js"
+    },
+    "./marks": {
+      "types": "./dist/levels/marks.data.d.ts",
+      "import": "./dist/levels/marks.data.js",
+      "default": "./dist/levels/marks.data.js"
+    },
+    "./renumbered": {
+      "types": "./dist/levels/renumbered.data.d.ts",
+      "import": "./dist/levels/renumbered.data.js",
+      "default": "./dist/levels/renumbered.data.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "vitest run",
+    "test:package": "pnpm build && node scripts/check-package.mjs",
+    "family:readme": "node scripts/family-readme.mjs",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:lines && pnpm check:size",
+    "check:size": "node scripts/check-size.mjs",
+    "check:lines": "node scripts/check-max-lines.mjs",
+    "prepublishOnly": "pnpm check && pnpm build",
+    "site": "pnpm build && node scripts/site.mjs",
+    "test:demo": "pnpm site && node scripts/docs-site.mjs build && playwright test",
+    "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",
+    "test:readme": "pnpm build && node scripts/check-readme-examples.mjs",
+    "test:usage": "pnpm build && pnpm site && node scripts/check-usage.mjs",
+    "check:standard": "node scripts/check-standard.mjs",
+    "docs:make": "node scripts/docs.mjs",
+    "test:frameworks": "pnpm build && node scripts/check-frameworks.mjs",
+    "docs:site": "pnpm build && node scripts/docs-site.mjs build",
+    "docs:check": "pnpm build && node scripts/docs-site.mjs check",
+    "size": "node scripts/docs-site.mjs size",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@angular/common": "^22.2.4",
+    "@angular/compiler": "^22.2.4",
+    "@angular/core": "^22.2.4",
+    "@angular/platform-browser": "^22.2.4",
+    "@biomejs/biome": "2.6.4",
+    "@johnmorrisdotca/kazoku-ui": "^0.15.1",
+    "@playwright/test": "^1.63.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "esbuild": "^0.28.0",
+    "marked": "^18.0.0",
+    "pagefind": "^1.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "svelte": "^5.57.3",
+    "typescript": "^5.9.0",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.0",
+    "vue": "^3.5.44",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1"
+  },
+  "packageManager": "pnpm@10.11.0"
+}

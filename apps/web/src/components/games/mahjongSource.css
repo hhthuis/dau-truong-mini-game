@@ -1,0 +1,20 @@
+/* ffalt/mah's SVG tile geometry, colors and raised bevel, adapted to GAME's stage. */
+.mah-stage { position: relative; width: 100%; max-width: 760px; margin: 0 auto; padding: 10px; border-radius: 18px; background: #23352e; color: #fff9e5; }
+.mah-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 4px 12px; }
+.mah-pairs { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mah-toolbar-actions { display: flex; gap: 8px; }
+.mah-toolbar-actions button { min-width: 44px; min-height: 44px; padding: 5px 12px; border-radius: 9px; border: 1px solid #8ca99a; background: #f8eabb; color: #26342d; font-weight: 700; cursor: pointer; }
+.mah-toolbar-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.mah-viewport { width: 100%; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at center, #496954 0%, #1a2b23 80%); }
+.mah-board { display: block; width: 100%; height: auto; margin: 0 auto; }
+.mah-draw { outline: none; }
+.mah-free { cursor: pointer; }
+.mah-blocked { cursor: default; }
+.mah-tile { transition: transform 120ms ease-in-out; transform-origin: 40px 50px; }
+.mah-free:hover .mah-tile, .mah-selected .mah-tile { transform: scale(1.045); }
+.mah-shadow { fill: #05120c; opacity: .38; filter: blur(4px); pointer-events: none; }
+.mah-side { fill: #a89488; }
+.mah-stone { fill: #fff9e5; stroke: #a09085; stroke-width: 1; }
+.mah-bevel { fill: none; stroke: rgba(255,255,255,.85); stroke-width: 1.5; }
+.mah-selected .mah-stone { fill: #f8eabb; stroke: #1a1a1a; stroke-width: 2.5; }
+.mah-free:focus-visible .mah-stone { stroke: #42a5f5; stroke-width: 4; }

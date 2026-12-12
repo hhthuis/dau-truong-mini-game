@@ -1,0 +1,10 @@
+node_modules/
+dist/
+site/
+test-results/
+playwright-report/
+*.tgz
+scripts/.tsunagi-pool/
+.readme-examples/
+.docs-examples/
+.usage/

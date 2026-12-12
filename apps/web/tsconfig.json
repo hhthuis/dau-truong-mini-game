@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.json",
+  "include": ["src", "../../packages/protocol/src", "../../packages/game-rules/src"]
+}

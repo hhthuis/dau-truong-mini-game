@@ -1,0 +1,65 @@
+.mental-math-panel {
+  --mm-ink: #172036;
+  --mm-muted: #687189;
+  --mm-paper: #fffdf8;
+  --mm-accent: #3157d5;
+  --mm-accent-dark: #2444ad;
+  --mm-accent-soft: #edf1ff;
+  --mm-correct: #16734a;
+  --mm-incorrect: #b42332;
+  --mm-line: #d9dfeb;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  min-height: 480px;
+  margin-inline: auto;
+  padding: clamp(26px, 6vw, 50px);
+  border: 1px solid rgba(23, 32, 54, .08);
+  border-radius: 28px;
+  background: var(--mm-paper);
+  box-shadow: 0 24px 60px rgba(49, 87, 213, .14);
+  color: var(--mm-ink);
+  font-family: Inter, ui-rounded, "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+}
+
+.mental-math-panel *, .mental-math-panel *::before, .mental-math-panel *::after { box-sizing: border-box; }
+.mental-math-mode-label {
+  display: inline-block;
+  margin: 0 0 18px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--mm-accent-soft);
+  color: var(--mm-accent);
+  font-size: .82rem;
+  font-weight: 900;
+}
+.mental-math-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+.mental-math-progress-track { width: 100%; height: 11px; overflow: hidden; border-radius: 999px; background: #dfe6f5; }
+.mental-math-progress-bar { height: 100%; border-radius: inherit; background: var(--mm-accent); transition: width 220ms ease; }
+.mental-math-progress-text { margin: 0; color: var(--mm-ink); font-size: .95rem; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mental-math-problem { min-height: 1.35em; margin: 0 0 28px; color: var(--mm-ink); font-size: clamp(2.25rem, 10vw, 4.5rem); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.035em; line-height: 1.1; }
+.mental-math-answer-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.mental-math-answer, .mental-math-check { min-height: 58px; border-radius: 14px; font: inherit; }
+.mental-math-answer { width: 100%; border: 2px solid var(--mm-line); outline: none; background: #fff; color: var(--mm-ink); padding: 8px 18px; font-size: 1.35rem; font-weight: 700; text-align: center; transition: border-color 140ms ease, box-shadow 140ms ease; }
+.mental-math-answer::placeholder { color: var(--mm-muted); opacity: 1; }
+.mental-math-answer:focus { border-color: var(--mm-accent); box-shadow: 0 0 0 4px rgba(49, 87, 213, .13); }
+.mental-math-answer:disabled { opacity: .72; }
+.mental-math-check { border: 0; background: var(--mm-accent); color: #fff; padding: 0 28px; font-weight: 800; cursor: pointer; box-shadow: 0 9px 20px rgba(49, 87, 213, .2); transition: background 140ms ease, transform 100ms ease, box-shadow 140ms ease; }
+.mental-math-check:hover:not(:disabled) { background: var(--mm-accent-dark); }
+.mental-math-check:active:not(:disabled) { transform: translateY(1px); }
+.mental-math-check:disabled { cursor: default; opacity: .6; box-shadow: none; }
+.mental-math-check:focus-visible, .mental-math-answer:focus-visible { outline: 4px solid rgba(49, 87, 213, .22); outline-offset: 3px; }
+.mental-math-feedback { min-height: 1.5em; margin: 22px 0 0; color: var(--mm-muted); font-size: 1.08rem; font-weight: 800; }
+.mental-math-feedback.is-correct { color: var(--mm-correct); }
+.mental-math-feedback.is-incorrect { color: var(--mm-incorrect); }
+.mental-math-complete { padding: 30px 10px; color: var(--mm-accent); font-size: clamp(1.8rem, 6vw, 2.8rem); font-weight: 900; }
+
+@media (max-width: 560px) {
+  .mental-math-panel { min-height: 0; padding: 26px 18px; }
+  .mental-math-header { gap: 12px; margin-bottom: 28px; }
+  .mental-math-progress-text { font-size: .8rem; }
+  .mental-math-answer-form { grid-template-columns: minmax(0, 1fr); }
+  .mental-math-check { width: 100%; }
+}

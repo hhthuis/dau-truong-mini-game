@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAME · Phác giao diện M0</title>
+  <style>
+    :root { color-scheme: light; --bg: #f2f5fa; --paper: #fff; --ink: #17263c; --muted: #526279; --line: #d6dfeb; --brand: #3158cc; --soft: #e9efff; --on: #ffd674; --off: #dce3ef; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", sans-serif; }
+    body.dark { color-scheme: dark; --bg: #101725; --paper: #1b2638; --ink: #f0f4fa; --muted: #b1bfd4; --line: #43516a; --brand: #9db5ff; --soft: #293b65; --off: #43516a; }
+    button, input, select { font: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; background: var(--paper); color: var(--ink); max-width: 100%; }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover { border-color: var(--brand); }
+    button:disabled { cursor: default; opacity: .55; }
+    button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    body.dark button.primary { color: #101725; }
+    :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+    .tools { padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .tools-inner { max-width: 1160px; margin: auto; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+    .tools label { width: 225px; }
+    label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+    .demo-note { margin: 0 auto 0 0; align-self: center; font-size: 14px; color: var(--muted); }
+    #viewport { width: 100%; max-width: 1160px; margin: 24px auto; padding: 0 16px; }
+    #viewport.phone { width: 360px; max-width: 100%; }
+    .appbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 20px; }
+    .logo { font-size: 25px; letter-spacing: -.8px; font-weight: 800; color: var(--brand); }
+    .status { color: var(--muted); font-size: 14px; }
+    h1 { font-size: 27px; line-height: 1.25; margin: 0 0 12px; }
+    h2 { font-size: 18px; margin: 0 0 12px; }
+    p { margin: 0 0 16px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px; min-width: 0; }
+    .center { max-width: 490px; margin: 45px auto; }
+    .stack { display: grid; gap: 16px; }
+    .columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: 20px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .between { justify-content: space-between; }
+    .notice { background: var(--soft); color: var(--ink); border-radius: 12px; padding: 14px; margin: 12px 0; }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .metric { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .metric small { display: block; color: var(--muted); }
+    .metric strong { display: block; font-size: 23px; }
+    #timer { font-variant-numeric: tabular-nums; }
+    .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 320px; margin: 24px auto; touch-action: manipulation; }
+    .tile { aspect-ratio: 1; background: var(--off); border: 2px solid transparent; padding: 0; font-size: 25px; color: #26354d; }
+    .tile.on { background: var(--on); color: #4a3500; }
+    .board.locked { opacity: .65; }
+    details summary { cursor: pointer; padding: 10px 0; min-height: 44px; font-weight: 600; }
+    .rank { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px 0; }
+    .round-config { display: grid; grid-template-columns: 70px repeat(2, minmax(0, 1fr)); gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .round-name { font-weight: 700; }
+    .result { color: var(--brand); font-size: 24px; font-weight: 700; }
+    #message:empty { display: none; }
+    #message { margin-top: 16px; padding: 12px; background: var(--soft); border-radius: 12px; }
+    .phone .columns { grid-template-columns: minmax(0, 1fr); }
+    .phone .round-config { grid-template-columns: minmax(0, 1fr); }
+    .phone .center { margin: 20px auto; }
+    .phone .card { padding: 16px; }
+    .phone .metric { padding: 8px; }
+    .phone .metric strong { font-size: 20px; }
+    @media (max-width: 700px) {
+      .tools { padding: 12px 16px; }
+      .tools label { width: 100%; }
+      .columns, .round-config { grid-template-columns: minmax(0, 1fr); }
+      .card { padding: 16px; }
+      .center { margin: 20px auto; }
+      .metric { padding: 8px; }
+      .metric strong { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="tools">
+    <div class="tools-inner">
+      <p class="demo-note">Bản phác M0 · Dữ liệu mô phỏng</p>
+      <label>Màn hình
+        <select id="screen">
+          <option value="join">Vào phòng</option><option value="lobby">Phòng chờ</option>
+          <option value="prepare">Chuẩn bị vòng</option><option value="play">Đang thi</option>
+          <option value="paused">Chờ gia hạn</option><option value="result">Kết quả vòng</option>
+          <option value="watch">Chỉ xem</option><option value="end">Kết quả giải</option>
+          <option value="config">Host cấu hình</option><option value="host">Host điều hành</option>
+          <option value="history">Host xem lại</option>
+        </select>
+      </label>
+      <button id="width" aria-pressed="false">Khung 360 px</button>
+      <button id="theme" aria-pressed="false">Chế độ tối</button>
+    </div>
+  </header>
+  <main id="viewport">
+    <div class="appbar"><span class="logo">GAME</span><span class="status" id="connection">Đã kết nối</span></div>
+    <div id="content"></div>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <script>
+    const content = document.querySelector('#content');
+    const selector = document.querySelector('#screen');
+    const message = document.querySelector('#message');
+    let remaining = 90;
+    let moves = 0;
+    let grid = [1, 1, 0, 1, 0, 1, 0, 1, 1];
+    let interval;
+    let disconnected = false;
+    let finished = false;
+    let hostPaused = false;
+
+    function go(screen) { selector.value = screen; render(); }
+    function notify(text) { message.textContent = text; }
+    function rankings(count = 2) {
+      return '<details open><summary>Top 10 · ' + count + ' người hoàn thành</summary><div class="rank"><span>1 · Minh</span><strong>00:42,18</strong></div>' + (count > 1 ? '<div class="rank"><span>2 · Lan</span><strong>00:48,36</strong></div>' : '') + '<p class="muted">Bảng hạng tạm, chờ host chốt vòng.</p></details>';
+    }
+    function metrics() {
+      return '<div class="metrics"><div class="metric"><small>Còn lại</small><strong id="timer">01:30</strong></div><div class="metric"><small>Đi tiếp</small><strong>2 suất</strong></div><div class="metric"><small>Độ khó</small><strong>Dễ</strong></div></div>';
+    }
+    function board(locked) {
+      return '<div class="board' + (locked ? ' locked' : '') + '">' + grid.map((value, index) => '<button class="tile ' + (value ? 'on' : '') + '" data-tile="' + index + '" aria-label="Ô ' + (index + 1) + (value ? ' đang sáng' : ' đang tắt') + '" ' + (locked ? 'disabled' : '') + '>' + (value ? '●' : '○') + '</button>').join('') + '</div>';
+    }
+    function configRows() {
+      return [1, 2].map(number => '<section class="round-config"><span class="round-name">Vòng ' + number + '</span><label>Game<select><option>Lights Out</option></select></label><label>Độ khó<select><option>Dễ</option><option>Vừa</option><option>Khó</option></select></label><span></span><label>Màn<select><option>Màn từ source ' + number + '</option></select></label><label>Thời lượng (giây)<input type="number" min="1" value="90"></label><span></span><label>Suất đi tiếp<input type="number" min="' + (number === 1 ? '2' : '1') + '" value="' + (number === 1 ? '2' : '1') + '" ' + (number === 2 ? 'readonly' : '') + ' required></label></section>').join('');
+    }
+    function render() {
+      clearInterval(interval);
+      remaining = 90;
+      moves = 0;
+      finished = false;
+      disconnected = false;
+      hostPaused = false;
+      grid = [1, 1, 0, 1, 0, 1, 0, 1, 1];
+      message.textContent = '';
+      document.querySelector('#connection').textContent = 'Đã kết nối';
+      const screen = selector.value;
+      const screens = {
+        join: '<section class="card center"><h1>Tham gia giải</h1><form id="join-form" class="stack"><label>Mã phòng<input name="code" maxlength="6" minlength="6" placeholder="VD. AB12CD" required></label><label>Tên của bạn<input name="name" maxlength="32" placeholder="Nhập tên" required></label><button class="primary">Tham gia</button></form><p class="muted" style="margin-top:16px">Giải bắt đầu sẽ khóa người tham gia mới.</p></section>',
+        lobby: '<section class="card center"><h1>Chờ host bắt đầu</h1><p>Bạn là Minh · P001</p><div class="metrics"><div class="metric"><small>Đã vào</small><strong>3/3</strong></div><div class="metric"><small>Số vòng</small><strong>2</strong></div></div><p>Bạn có thể kết nối lại bằng cùng trình duyệt này khi mất mạng.</p><button data-go="prepare" class="primary">Xem thử chuẩn bị vòng</button></section>',
+        prepare: '<section class="card center"><p class="muted">Vòng 1/2 · Lights Out · Dễ</p><h1>Tắt hết đèn</h1><p>Chạm một ô để đảo ô đó và các ô kề ngang, dọc. Chạm thử bàn mẫu dưới đây.</p>' + board(false) + '<p>90 giây · 2 suất đi tiếp</p><button data-go="play" class="primary">Bắt đầu lượt thử</button></section>',
+        play: '<div class="columns"><section class="card"><p class="muted">Vòng 1/2 · Lights Out</p><h1>Tắt hết đèn</h1>' + metrics() + '<p id="progress">0 lượt chạm</p><div id="board-area">' + board(false) + '</div><div class="row"><button id="simulate-pause">Thử hết giờ</button><button id="network">Thử mất kết nối</button></div></section><aside class="card">' + rankings() + '</aside></div>',
+        paused: '<section class="card center"><p class="muted">Vòng 1/2 · Lights Out · Dễ</p><h1>Đang chờ gia hạn</h1><div class="notice">Đã hết giờ với 1 người hoàn thành. Host sẽ gia hạn để tiếp tục.</div><p>2 suất đi tiếp · Bàn chơi của bạn được giữ lại.</p>' + board(true) + '<button data-go="host" class="primary">Xem host gia hạn</button></section>',
+        result: '<section class="card center"><p class="muted">Kết quả vòng 1/2</p><h1>Được vào chung kết</h1><p class="result">Hạng 2/3 · 00:48,36</p><p>Host sẽ mở vòng tiếp theo.</p><button data-go="prepare">Xem thử chuẩn bị vòng</button></section>',
+        watch: '<section class="card center"><h1>Theo dõi giải</h1><p>Bạn đã dừng ở vòng 1. Bạn có thể tiếp tục xem bảng hạng.</p><p class="muted">Vòng 2/2 · Lights Out · Vừa</p>' + rankings() + '</section>',
+        end: '<section class="card center"><p class="muted">Giải đã kết thúc</p><h1>Quán quân Minh</h1><p class="result">00:42,18</p><h2>Kết quả của bạn</h2><div class="rank"><span>Vòng 1 · Dễ</span><span>Hạng 2 · 00:48,36</span></div><div class="rank"><span>Vòng 2 · Vừa</span><span>Hạng 2 · 00:53,09</span></div></section>',
+        config: '<section class="card"><h1>Cấu hình giải</h1><form id="config-form" class="stack"><div class="row"><label>Tên giải<input value="Giải thử hai vòng" required></label><label>Sức chứa<input type="number" min="2" max="3000" value="3" required></label></div>' + configRows() + '<p class="muted">Cấu hình sẽ khóa khi mở phòng.</p><button class="primary">Xem trước và mở phòng</button></form></section>',
+        host: '<div class="columns"><section class="card"><p class="muted">Phòng AB12CD · Vòng 1/2</p><h1>Điều hành giải</h1>' + metrics() + '<div class="row"><span>Đang thi 2</span><span>Hoàn thành 1</span><span>Mất mạng 0</span></div><div id="host-state" class="notice">Vòng đang mở</div><div class="row"><button id="add-time">+30 giây</button><button id="reduce-time">−10 giây</button><button id="simulate-pause">Thử hết giờ</button><button id="extend" hidden class="primary">Gia hạn 60 giây</button><button id="close-round">Chốt vòng</button></div><label style="margin-top:20px">Tìm người chơi<input id="search" placeholder="Tên hoặc ID"></label><div id="people"><div class="rank">Minh · P001 <span>Đã hoàn thành</span></div><div class="rank">Lan · P002 <span>Đang thi</span></div><div class="rank">An · P003 <span>Đang thi</span></div></div></section><aside class="card">' + rankings(1) + '<button data-go="history">Xem lịch sử</button></aside></div>',
+        history: '<section class="card"><h1>Kết quả và lịch sử</h1><label>Lượt thi<select><option>Vòng 1 · Lượt 1</option><option>Vòng 2 · Lượt 1</option></select></label><div class="rank"><span>Minh · 00:42,18</span><strong>Đi tiếp</strong></div><div class="rank"><span>Lan · 00:48,36</span><strong>Đi tiếp</strong></div><div class="rank"><span>An · Chưa hoàn thành</span><span>Bị loại</span></div><h2 style="margin-top:24px">Thao tác host</h2><p>14:02 · Cộng 30 giây</p><p>14:04 · Chốt vòng · 2 người đi tiếp</p><button data-go="host">Về điều hành</button></section>'
+      };
+      content.innerHTML = screens[screen];
+      if (screen === 'play' || screen === 'host') interval = setInterval(tick, 1000);
+      updateTimer();
+    }
+    function updateTimer() {
+      const timer = document.querySelector('#timer');
+      if (timer) timer.textContent = String(Math.floor(remaining / 60)).padStart(2, '0') + ':' + String(remaining % 60).padStart(2, '0');
+    }
+    function pause() {
+      clearInterval(interval);
+      remaining = 0;
+      hostPaused = true;
+      updateTimer();
+      if (selector.value === 'host') {
+        document.querySelector('#host-state').textContent = 'Chờ gia hạn · 1 người hoàn thành';
+        document.querySelector('#extend').hidden = false;
+      } else {
+        document.querySelector('#board-area').innerHTML = board(true);
+        notify('Hết giờ. Đang chờ host gia hạn. Bàn chơi được giữ lại.');
+      }
+    }
+    function tick() { if (remaining > 0) remaining--; updateTimer(); if (remaining === 0) pause(); }
+    selector.addEventListener('change', render);
+    document.querySelector('#width').onclick = event => {
+      const phone = document.querySelector('#viewport').classList.toggle('phone');
+      event.currentTarget.setAttribute('aria-pressed', phone);
+      event.currentTarget.textContent = phone ? 'Khung desktop' : 'Khung 360 px';
+    };
+    document.querySelector('#theme').onclick = event => {
+      const dark = document.body.classList.toggle('dark');
+      event.currentTarget.setAttribute('aria-pressed', dark);
+      event.currentTarget.textContent = dark ? 'Chế độ sáng' : 'Chế độ tối';
+    };
+    content.addEventListener('submit', event => {
+      event.preventDefault();
+      if (event.target.id === 'join-form') {
+        const data = new FormData(event.target);
+        if (!String(data.get('name')).trim()) { notify('Hãy nhập tên của bạn.'); return; }
+        go('lobby');
+      } else if (event.target.id === 'config-form') {
+        if (confirm('Mở phòng với cấu hình hai vòng đã chọn?')) { go('host'); notify('Đã mở phòng · Cấu hình đã khóa.'); }
+      }
+    });
+    content.addEventListener('input', event => {
+      if (event.target.id !== 'search') return;
+      for (const row of document.querySelectorAll('#people .rank')) row.hidden = !row.textContent.toLocaleLowerCase('vi').includes(event.target.value.toLocaleLowerCase('vi'));
+    });
+    content.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.go) { go(button.dataset.go); return; }
+      if (button.dataset.tile !== undefined) {
+        if (disconnected || finished || (hostPaused && selector.value === 'play')) return;
+        const index = Number(button.dataset.tile);
+        const row = Math.floor(index / 3), column = index % 3;
+        for (const [r, c] of [[row, column], [row - 1, column], [row + 1, column], [row, column - 1], [row, column + 1]]) {
+          if (r >= 0 && r < 3 && c >= 0 && c < 3) grid[r * 3 + c] ^= 1;
+        }
+        moves++;
+        const solved = grid.every(value => value === 0);
+        finished = solved && selector.value === 'play';
+        const area = document.querySelector('#board-area');
+        if (area) area.innerHTML = board(finished); else button.closest('.board').outerHTML = board(false);
+        const progress = document.querySelector('#progress');
+        if (progress) progress.textContent = moves + ' lượt chạm';
+        if (finished) notify('Đã hoàn thành. Đang chờ chốt vòng.');
+        return;
+      }
+      if (button.id === 'simulate-pause') pause();
+      if (button.id === 'add-time' || button.id === 'reduce-time') {
+        if (hostPaused) { notify('Dùng nút Gia hạn để mở lại vòng.'); return; }
+        remaining = Math.max(1, remaining + (button.id === 'add-time' ? 30 : -10)); updateTimer();
+      }
+      if (button.id === 'extend') {
+        remaining = 60; hostPaused = false; button.hidden = true;
+        document.querySelector('#host-state').textContent = 'Đã gia hạn · Vòng đang mở';
+        updateTimer(); interval = setInterval(tick, 1000);
+      }
+      if (button.id === 'close-round') notify('Cần ít nhất 2 người hoàn thành để chốt vòng loại.');
+      if (button.id === 'network') {
+        disconnected = !disconnected;
+        document.querySelector('#connection').textContent = disconnected ? 'Đang kết nối lại…' : 'Đã kết nối';
+        document.querySelector('#board-area').innerHTML = board(disconnected || finished || hostPaused);
+        button.textContent = disconnected ? 'Thử kết nối lại' : 'Thử mất kết nối';
+        notify(disconnected ? 'Đang kết nối lại… Đồng hồ của vòng vẫn chạy.' : 'Đã kết nối lại và đồng bộ bàn chơi.');
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

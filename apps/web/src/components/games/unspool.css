@@ -1,0 +1,7 @@
+.unspool-stage { width: 100%; display: grid; gap: 12px; }
+.unspool-status { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: var(--text-secondary); padding: 0 2px; }
+.unspool-status strong { color: var(--text-primary); }
+.unspool-board { position: relative; width: 100%; max-width: 760px; margin-inline: auto; overflow: hidden; border: 2px solid #3d332e; border-radius: 14px; background: #1b1715; box-shadow: 0 14px 34px #0004; touch-action: none; }
+.unspool-board canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.unspool-result { text-align: center; color: var(--accent-yellow); font-weight: 800; }
+.unspool-feedback { color: var(--accent-yellow); font-size: .88rem; min-height: 1.2em; }

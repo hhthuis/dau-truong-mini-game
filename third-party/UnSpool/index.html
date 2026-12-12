@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Unspool — Slide the Arrows Free</title>
+  <meta name="description" content="Unspool is an endless, procedurally generated arrow puzzle. Slide every thread out of the board without bumping into another. Free, offline, no ads.">
+  <meta name="theme-color" content="#fbf3e4">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Unspool">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view" class="screen" tabindex="-1"></main>
+
+    <section id="play" class="play hidden" aria-label="Game board">
+      <header class="topbar">
+        <button class="tb-btn" data-play="back" aria-label="Back to menu" title="Back (Esc)">
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <h1 id="play-title" class="tb-title">Level 1</h1>
+        <div class="tb-right">
+          <button class="tb-btn" data-play="look" aria-label="Change colours" title="Colours">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.5 0 2-1 1.5-2s-.2-2.5 1.5-2.5H17a4 4 0 004-4A9 9 0 0012 3z"/><path d="M9.2 15.2L12 8.6l2.8 6.6M10.3 13h3.4" stroke-width="1.6"/></svg>
+          </button>
+          <button class="tb-btn" data-play="menu" aria-label="Pause and settings" title="Pause (P)">
+            <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.8 4.5v9.4L12 21.2l-7.8-4.5V7.3z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="divider" role="presentation"></div>
+
+      <div class="board-wrap" id="board-wrap">
+        <canvas id="board" role="application" aria-label="Arrow board. Tap an arrow to slide it out. Arrow keys select an arrow, Enter slides it, plus and minus zoom." tabindex="0"></canvas>
+
+        <button class="hud-drops" id="hud-drops" data-play="drops" aria-label="Drops left"><span class="hud-ic" id="drops-ic"></span><b id="drops-n">3</b></button>
+        <button class="hud-bulb" id="hud-bulb" data-play="hint" aria-label="Hint (H)"><span class="hud-ic" id="bulb-ic"></span><i class="badge" id="bulb-badge">1</i></button>
+
+        <div class="hud-info" id="hud-info" aria-live="off"></div>
+        <div class="coach hidden" id="coach" role="status"></div>
+        <div class="combo hidden" id="combo" aria-hidden="true"></div>
+
+        <div class="zoom-ctl" id="zoom-ctl">
+          <button data-play="zin" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button data-play="zout" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button data-play="fit" id="btn-fit" aria-label="Fit board to screen" title="Fit to screen (0)"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" aria-live="polite"></div>
+    <div id="sr-live" class="sr-only" aria-live="polite"></div>
+  </div>
+  <noscript><p style="padding:2rem;font-family:system-ui">Unspool needs JavaScript to run.</p></noscript>
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

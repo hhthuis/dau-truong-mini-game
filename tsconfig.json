@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "baseUrl": ".",
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@game/protocol": ["packages/protocol/src/index.ts"],
+      "@game/game-rules": ["packages/game-rules/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/protocol/src",
+    "packages/game-rules/src",
+    "apps/web/src",
+    "vite.config.ts"
+  ],
+  "exclude": ["packages/game-rules/src/vendor/tsunagi/**/*.test.ts", "packages/game-rules/src/vendor/tsunagi/**/*.suite.ts"]
+}

@@ -1,0 +1,55 @@
+/* Memoria's pinned MIT card design adapted to the tournament stage.
+   Upstream: apps/web/src/vendor/memoria/style.css and LICENSE. */
+.memoria-wrap { width: 100%; max-width: 760px; margin: 0 auto; }
+.memoria-stage {
+  --mem-bg: #0a0a0f;
+  --mem-surface: #12121a;
+  --mem-border: #2a2a3d;
+  --mem-accent: #e8ff47;
+  --mem-accent2: #ff4fd8;
+  --mem-accent3: #47c8ff;
+  --mem-text: #f0f0f8;
+  --mem-muted: #6b6b8a;
+  --mem-card-back: #1c1c2e;
+  --mem-card-front: #16162a;
+  position: relative;
+  width: 100%;
+  padding: 30px 16px 36px;
+  border-radius: 18px;
+  background-color: var(--mem-bg);
+  background-image: linear-gradient(rgba(232,255,71,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232,255,71,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--mem-text);
+  font-family: 'DM Mono', monospace;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.memoria-stage * { box-sizing: border-box; }
+.memoria-controls-bar { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center; width: 100%; max-width: 600px; margin: 0 auto 32px; padding: 16px 22px; background: var(--mem-surface); border: 1px solid var(--mem-border); border-radius: 14px; }
+.memoria-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 68px; }
+.memoria-stat-label { font-size: .6rem; letter-spacing: .12em; color: var(--mem-muted); }
+.memoria-stat-value { font-family: Syne, sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--mem-accent); line-height: 1.2; }
+.memoria-mute { min-height: 44px; padding: 8px 16px; background: transparent; border: 2px solid var(--mem-border); border-radius: 10px; color: var(--mem-muted); font: 500 .78rem 'DM Mono', monospace; cursor: pointer; }
+.memoria-mute:hover,.memoria-mute:focus-visible { border-color: var(--mem-accent3); color: var(--mem-accent3); }
+.memoria-board-container { display: flex; justify-content: center; width: 100%; }
+.memoria-board { display: grid; gap: 12px; width: 100%; }
+.memoria-card { display: block; min-width: 0; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; perspective: 800px; }
+.memoria-card-appear { display: block; width: 100%; height: 100%; animation: memoria-card-appear .4s ease both; }
+.memoria-card-inner { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.4,0,.2,1); border-radius: 14px; }
+.memoria-card.flipped .memoria-card-inner,.memoria-card.matched .memoria-card-inner { transform: rotateY(180deg); }
+.memoria-card-face { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; font-size: clamp(1.4rem, 3.5vw, 2.2rem); border: 1px solid var(--mem-border); }
+.memoria-card-back { background: var(--mem-card-back); background-image: repeating-linear-gradient(45deg,rgba(232,255,71,.04) 0px,rgba(232,255,71,.04) 1px,transparent 1px,transparent 8px); }
+.memoria-card-back::after { content: '?'; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--mem-border); }
+.memoria-card-front { background: var(--mem-card-front); transform: rotateY(180deg); border-color: rgba(255,255,255,.1); line-height: 1; }
+.memoria-card.matched .memoria-card-front { border-color: var(--mem-accent); background: rgba(232,255,71,.07); box-shadow: 0 0 20px var(--mem-accent),0 0 40px rgba(232,255,71,.3); }
+.memoria-card.wrong .memoria-card-front { animation: memoria-wrong-flash .5s ease; }
+.memoria-card:not(.flipped):not(.matched):not(:disabled):hover .memoria-card-inner { transform: rotateY(10deg) scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.memoria-card:disabled { cursor: default; }
+.memoria-card:focus-visible { outline: 3px solid var(--mem-accent3); outline-offset: 2px; border-radius: 14px; }
+.memoria-card:nth-child(1) .memoria-card-appear { animation-delay: .02s; } .memoria-card:nth-child(2) .memoria-card-appear { animation-delay: .04s; } .memoria-card:nth-child(3) .memoria-card-appear { animation-delay: .06s; } .memoria-card:nth-child(4) .memoria-card-appear { animation-delay: .08s; } .memoria-card:nth-child(5) .memoria-card-appear { animation-delay: .10s; } .memoria-card:nth-child(6) .memoria-card-appear { animation-delay: .12s; } .memoria-card:nth-child(7) .memoria-card-appear { animation-delay: .14s; } .memoria-card:nth-child(8) .memoria-card-appear { animation-delay: .16s; } .memoria-card:nth-child(9) .memoria-card-appear { animation-delay: .18s; } .memoria-card:nth-child(10) .memoria-card-appear { animation-delay: .20s; } .memoria-card:nth-child(11) .memoria-card-appear { animation-delay: .22s; } .memoria-card:nth-child(12) .memoria-card-appear { animation-delay: .24s; } .memoria-card:nth-child(13) .memoria-card-appear { animation-delay: .26s; } .memoria-card:nth-child(14) .memoria-card-appear { animation-delay: .28s; } .memoria-card:nth-child(15) .memoria-card-appear { animation-delay: .30s; } .memoria-card:nth-child(16) .memoria-card-appear { animation-delay: .32s; } .memoria-card:nth-child(17) .memoria-card-appear { animation-delay: .34s; } .memoria-card:nth-child(18) .memoria-card-appear { animation-delay: .36s; } .memoria-card:nth-child(19) .memoria-card-appear { animation-delay: .38s; } .memoria-card:nth-child(20) .memoria-card-appear { animation-delay: .40s; } .memoria-card:nth-child(n+21) .memoria-card-appear { animation-delay: .42s; }
+@keyframes memoria-wrong-flash { 0%,100% { border-color: rgba(255,255,255,.1); background: var(--mem-card-front); } 40% { border-color: var(--mem-accent2); background: rgba(255,79,216,.15); } }
+@keyframes memoria-card-appear { from { opacity: 0; transform: scale(.7) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.memoria-lock { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; border-radius: 18px; background: rgba(10,10,15,.78); color: var(--mem-text); text-align: center; font-weight: 800; }
+.memoria-round-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+@media (max-width: 520px) { .memoria-stage { padding: 24px 10px 30px; } .memoria-controls-bar { gap: 12px; padding: 14px 12px; margin-bottom: 24px; } .memoria-board { gap: 8px; } .memoria-card-face,.memoria-card-inner { border-radius: 10px; } }
+@media (prefers-reduced-motion: reduce) { .memoria-card-appear,.memoria-card-inner,.memoria-card.wrong .memoria-card-front { animation-duration: .01ms; transition-duration: .01ms; } }
