@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { GameMoveAction, MentalMathBoardView } from '@game/protocol';
 import './mentalMath.css';
 
@@ -20,9 +20,21 @@ export const MentalMathStage: React.FC<MentalMathStageProps> = ({
   board, locked, lockReason, isFinished, onMove,
 }) => {
   const [answer, setAnswer] = useState('');
-  const disabled = locked || isFinished || board.status !== 'playing';
+  const inputRef = useRef<HTMLInputElement>(null);
+  const hardDisabled = isFinished || board.status !== 'playing' || Boolean(lockReason);
+  const disabled = locked || hardDisabled;
 
-  useEffect(() => setAnswer(''), [board.questionNumber]);
+  useEffect(() => {
+    setAnswer('');
+  }, [board.questionNumber]);
+
+  useEffect(() => {
+    if (disabled) return;
+    inputRef.current?.focus({ preventScroll: true });
+    if (board.lastAnswerCorrect === false) {
+      inputRef.current?.select();
+    }
+  }, [disabled, board.questionNumber, board.moveCount, board.lastAnswerCorrect]);
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -54,6 +66,7 @@ export const MentalMathStage: React.FC<MentalMathStageProps> = ({
           <p className="mental-math-problem">{board.questionText} = ?</p>
           <form className="mental-math-answer-form" onSubmit={submit}>
             <input
+              ref={inputRef}
               className="mental-math-answer"
               type="text"
               inputMode="numeric"
@@ -61,11 +74,18 @@ export const MentalMathStage: React.FC<MentalMathStageProps> = ({
               aria-label="Your answer"
               placeholder="Your answer"
               autoComplete="off"
+              autoFocus
               value={answer}
-              disabled={disabled}
+              readOnly={disabled && !hardDisabled}
+              disabled={hardDisabled}
               onChange={(event) => setAnswer(event.target.value)}
             />
-            <button className="mental-math-check" type="submit" disabled={disabled || !/^-?\d+$/.test(answer.trim())}>Check</button>
+            <button
+              className="mental-math-check"
+              type="submit"
+              disabled={disabled || !/^-?\d+$/.test(answer.trim())}
+              onMouseDown={(event) => event.preventDefault()}
+            >Check</button>
           </form>
         </>
       )}
