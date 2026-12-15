@@ -130,9 +130,11 @@ export function createGameServer(
         }
         filename = path.join(root, 'index.html');
       }
+      const ext = path.extname(filename);
       res.writeHead(200, {
         'Content-Type':
-          mimeTypes[path.extname(filename)] || 'application/octet-stream',
+          mimeTypes[ext] || 'application/octet-stream',
+        ...(ext === '.html' ? { 'Cache-Control': 'no-cache' } : {}),
       });
       if (req.method === 'HEAD') {
         res.end();

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import type { GameMoveAction, MentalMathBoardView } from '@game/protocol';
 import './mentalMath.css';
 
@@ -24,20 +24,35 @@ export const MentalMathStage: React.FC<MentalMathStageProps> = ({
   const hardDisabled = isFinished || board.status !== 'playing' || Boolean(lockReason);
   const disabled = locked || hardDisabled;
 
-  useEffect(() => {
+  const focusInput = (selectWrong = false) => {
+    const el = inputRef.current;
+    if (!el || hardDisabled) return;
+    if (document.activeElement !== el) {
+      el.focus({ preventScroll: true });
+    }
+    if (selectWrong) {
+      el.select();
+    }
+  };
+
+  useLayoutEffect(() => {
     setAnswer('');
+    focusInput(false);
+    const raf = window.requestAnimationFrame(() => focusInput(false));
+    return () => window.cancelAnimationFrame(raf);
   }, [board.questionNumber]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (disabled) return;
-    inputRef.current?.focus({ preventScroll: true });
-    if (board.lastAnswerCorrect === false) {
-      inputRef.current?.select();
-    }
-  }, [disabled, board.questionNumber, board.moveCount, board.lastAnswerCorrect]);
+    const selectWrong = board.lastAnswerCorrect === false;
+    focusInput(selectWrong);
+    const raf = window.requestAnimationFrame(() => focusInput(selectWrong));
+    return () => window.cancelAnimationFrame(raf);
+  }, [disabled, board.moveCount, board.lastAnswerCorrect, hardDisabled]);
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    focusInput(false);
     if (disabled || !/^-?\d+$/.test(answer.trim())) return;
     onMove({ type: 'mental-math.answer', answer: Number(answer.trim()) });
   };
@@ -76,14 +91,17 @@ export const MentalMathStage: React.FC<MentalMathStageProps> = ({
               autoComplete="off"
               autoFocus
               value={answer}
-              readOnly={disabled && !hardDisabled}
               disabled={hardDisabled}
-              onChange={(event) => setAnswer(event.target.value)}
+              onChange={(event) => {
+                if (!disabled) setAnswer(event.target.value);
+              }}
             />
             <button
               className="mental-math-check"
               type="submit"
+              tabIndex={-1}
               disabled={disabled || !/^-?\d+$/.test(answer.trim())}
+              onPointerDown={(event) => event.preventDefault()}
               onMouseDown={(event) => event.preventDefault()}
             >Check</button>
           </form>
