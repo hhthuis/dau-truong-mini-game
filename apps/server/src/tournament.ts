@@ -687,7 +687,7 @@ export class Tournament {
         lastAcceptedSeq: p.seq,
         boardRevision: p.revision,
         board: participating && a?.snapshot.status !== 'COUNTDOWN'
-          ? structuredClone(p.board) : null,
+          ? (p.board && publicM4Board(p.board, this.now())) : null,
         personalResult: participating ? this.result(p) : null,
         roundHistory: structuredClone(p.history),
       },

@@ -29,7 +29,7 @@ export default defineConfig(({ mode }) => {
     port: webPort,
     host: true,
     strictPort: true,
-    allowedHosts: ['laptop-concrete-goon.ngrok-free.dev'],
+    allowedHosts: ['laptop-concrete-goon.ngrok-free.dev', '5dc8-14-187-208-167.ngrok-free.app', '.ngrok-free.app', '.ngrok-free.dev'],
     proxy: {
       '/api': {
         target: apiTarget,

@@ -3,7 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
-data/
+/data/
 apps/server/dist/
 test-results/
 playwright-report/

@@ -35,9 +35,10 @@ export const FlappyBirdStage: React.FC<FlappyBirdStageProps> = ({ board, locked,
       <iframe
         ref={frameRef}
         title="Clumsy Bird"
-        src="/clumsy-bird/game.html"
+        src="/clumsy-bird/game.html?v=2"
         className="flappy-frame"
         allow="autoplay"
+        onLoad={() => { if (!locked) frameRef.current?.focus(); }}
       />
       {locked && lockReason ? <div className="flappy-lock" role="status">{lockReason}</div> : null}
     </div>

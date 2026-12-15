@@ -51,9 +51,12 @@ export function MemoriaStage({ board, locked, lockReason, nowMs, onMove }: Props
     previous.current = { pairs: board.matchedPairs, hideAt: board.hideAt };
   }, [board.matchedPairs, board.hideAt]);
 
+  const isWaitingMismatch = board.hideAt !== null && nowMs < board.hideAt;
+  const isCardOpen = (id: number, matched: boolean) =>
+    matched || (board.revealed.includes(id) && (board.hideAt === null || nowMs < board.hideAt));
+
   const flip = (index: number) => {
-    if (locked || board.revealed.includes(index) || board.cards[index].matched ||
-      (board.hideAt !== null && nowMs < board.hideAt)) return;
+    if (locked || isCardOpen(index, board.cards[index].matched) || isWaitingMismatch) return;
     playTone(900, 'sine', 0, .07, .08);
     playTone(1200, 'triangle', 0, .05, .04);
     onMove({ type: 'memory.flip', index });
@@ -72,9 +75,8 @@ export function MemoriaStage({ board, locked, lockReason, nowMs, onMove }: Props
       <div className="memoria-board" aria-label={`Bàn ${board.cards.length} thẻ`}
         style={{ gridTemplateColumns: `repeat(${board.columns}, minmax(0, 1fr))`, maxWidth: `${board.columns * 96 + (board.columns - 1) * 12}px` }}>
         {board.cards.map((card) => {
-          const open = card.matched || (board.revealed.includes(card.id) && (board.hideAt === null || nowMs < board.hideAt));
-          const disabled = locked || card.matched || board.revealed.includes(card.id) ||
-            (board.hideAt !== null && nowMs < board.hideAt);
+          const open = isCardOpen(card.id, card.matched);
+          const disabled = locked || open || isWaitingMismatch;
           return <button key={card.id} type="button" disabled={disabled}
             className={`memoria-card${open && !card.matched ? ' flipped' : ''}${card.matched ? ' matched' : ''}${open && board.hideAt !== null ? ' wrong' : ''}`}
             onClick={() => flip(card.id)}
