@@ -31,6 +31,18 @@ export interface GameCatalogItem {
 
 export const GAME_CATALOG: GameCatalogItem[] = [
   {
+    key: 'sumo-bumpers', name: 'Sumo Bumpers', tagline: 'Đẩy đối thủ khỏi sân, giành 3 điểm để thắng.',
+    categoryBadge: 'Đối kháng', accent: 'coral', milestone: 'M4',
+    objective: 'Người sống cuối mỗi lượt được 1 điểm. Ai đạt 3 điểm trước thắng trận.',
+    controlsSummary: 'WASD / phím mũi tên để di chuyển, Space để Dash; điện thoại kéo và chạm DASH.',
+    howToPlay: ['Tất cả người chơi đủ điều kiện cùng thi đấu trên một sân.', 'Đẩy đối thủ xuống nước và tránh các phần sàn đang sụp.', 'Người sống cuối lượt được 1 điểm; tất cả trở lại ở lượt kế tiếp. Ai đạt 3 điểm trước thắng.'],
+    progressFormula: 'Điểm Sumo / 3', colorAccessibilityNote: 'Nhân vật có tên và màu riêng.',
+    defaultRestartAllowed: false, difficultyRuleNote: 'Một sân cố định, tối đa 30 người, thắng ở 3 điểm.',
+    levelsByDifficulty: Object.fromEntries(['easy', 'medium', 'hard'].map((difficulty) => [difficulty, [
+      { levelRef: 'sumo-first-to-3', label: 'Đấu trường Sumo · 3 điểm', sourceParameterNote: '2–30 người cùng sân', recommendedDurationSec: 600, targetSteps: 3 },
+    ]])) as Record<Difficulty, GameLevelOption[]>,
+  },
+  {
     key: 'memory-match',
     name: 'Lật thẻ nhớ',
     tagline: 'Lật mở từng đôi huy hiệu bí ẩn, ghi nhớ vị trí thần tốc.',
@@ -523,6 +535,7 @@ export function getAlternateLevelForRetry(
  * Các game sinh đề ngẫu nhiên theo seed mới ở mỗi lượt thi (levelRef chỉ đại diện cho kiểu đề).
  */
 export function supportsSeededRetry(gameKey: GameKey): boolean {
+  if (gameKey === 'sumo-bumpers') return true;
   return gameKey === 'water-sort' || gameKey === 'mahjong' || gameKey === 'tangram' || gameKey === 'flow-connect' || gameKey === 'schulte' || gameKey === 'unspool' || gameKey === 'flappy-bird' || gameKey === 'twenty-four' || gameKey === 'mental-math';
 }
 
@@ -771,6 +784,11 @@ export function validateTournamentConfig(input: {
 
     if (round.gameKey === 'mahjong' && (round.difficulty !== 'medium' || round.restartAllowed)) {
       fieldErrors[`${prefix}.difficulty`] = 'Mahjong dùng một mức cố định và không cho đặt lại bàn.';
+    }
+    if (round.gameKey === 'sumo-bumpers') {
+      if (round.difficulty !== 'medium' || round.restartAllowed) fieldErrors[`${prefix}.difficulty`] = 'Sumo dùng sân cố định và không cho người chơi đặt lại trận.';
+      const entrants = index === 0 ? input.capacity : input.rounds[index - 1].qualifyingSlots;
+      if (entrants > 30) fieldErrors[`${prefix}.gameKey`] = 'Sumo tối đa 30 người: giảm sức chứa hoặc số suất của vòng trước xuống 30.';
     }
     if (round.gameKey === 'tangram' && (round.difficulty !== 'medium' || round.restartAllowed)) {
       fieldErrors[`${prefix}.difficulty`] = 'Tangram chọn một trong 100 hình theo seed, có một mức cố định và không cho đặt lại bàn.';

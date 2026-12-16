@@ -66,6 +66,12 @@ test('full five-round real protocol: one shared board, server-validated moves, r
     assert.equal(attempt.status, 'RUNNING');
     const board = va.player!.board!;
     let actions: GameMoveAction[] = [];
+    if (board.kind === 'schulte') {
+      assert.equal(board.options.shuffleNumbers, false);
+      actions = Array.from({ length: board.cells.length }, (_, index) => ({
+        type: 'schulte.select', index: board.cells.findIndex((cell) => cell.number === index + 1),
+      }));
+    }
     if (board.kind === 'memory-match') {
       assert.equal(board.cards.every((card) => card.symbol === null), true);
       const secret = server.tournament.current!.initial;

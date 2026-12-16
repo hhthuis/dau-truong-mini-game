@@ -98,6 +98,7 @@ export type GameKey =
   | 'unspool'
   | 'flappy-bird'
   | 'mental-math'
+  | 'sumo-bumpers'
   | 'twenty-four';
 
 export interface FlappyBirdOptions {
@@ -347,7 +348,15 @@ export interface MentalMathBoardView {
   moveCount: number;
 }
 
+export interface SumoBoardView {
+  kind: 'sumo-bumpers'; seed: number; participantId: string;
+  score: number; targetScore: 3; round: number; moveCount: number;
+  matchComplete: boolean; qualified: boolean | null;
+  status: 'playing' | 'won' | 'lost';
+}
+
 export type GameBoardView =
+  | SumoBoardView
   | MemoryBoardView
   | WaterSortBoardView
   | JigsawBoardView

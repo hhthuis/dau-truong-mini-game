@@ -258,7 +258,7 @@ export const HostHistoryScreen: React.FC<HostHistoryScreenProps> = ({
           }}
         >
           <span className="badge badge--violet">Game: {game.name}</span>
-          {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && <span className={getDifficultyBadgeClass(attempt.difficulty)}>
+          {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && attempt.gameKey !== 'sumo-bumpers' && <span className={getDifficultyBadgeClass(attempt.difficulty)}>
             {getDifficultyLabel(attempt.difficulty, attempt.gameKey, attempt.levelRef)}
           </span>}
           <span className="badge badge--cyan tabular-nums">

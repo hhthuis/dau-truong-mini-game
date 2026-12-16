@@ -39,7 +39,7 @@ export const PrepareRoundScreen: React.FC<PrepareRoundScreenProps> = ({ snapshot
             <span className="badge badge--yellow tabular-nums">
               {isFinal ? `Chung kết · Vòng ${attempt.roundNumber}/${totalRounds}` : `Vòng ${attempt.roundNumber}/${totalRounds}`}
             </span>
-            {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && <span className={getDifficultyBadgeClass(attempt.difficulty)}>
+            {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && attempt.gameKey !== 'sumo-bumpers' && <span className={getDifficultyBadgeClass(attempt.difficulty)}>
               {getDifficultyLabel(attempt.difficulty, attempt.gameKey, attempt.levelRef)}
             </span>}
             {attempt.attemptNo > 1 ? (

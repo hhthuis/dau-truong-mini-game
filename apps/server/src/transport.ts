@@ -115,12 +115,26 @@ export function attachTournament(
     broadcastTimer = setTimeout(broadcast, 1000);
     broadcastTimer.unref();
   };
+  engine.onSumo = (snapshot, events) => {
+    const members = new Set(engine.current?.members || []);
+    for (const socket of io.sockets.sockets.values()) {
+      const host = Boolean(socket.data.hostId && validHost(socket.data.hostId));
+      if (!host && !members.has(socket.data.playerId)) continue;
+      socket.emit('sumo.snapshot', snapshot);
+      for (const event of events) socket.emit('sumo.event', event);
+    }
+  };
   io.on('connection', (socket) => {
     socket.emit(
       'room.snapshot',
       engine.view(undefined, Boolean(socket.data.hostId)),
     );
     let rate = { at: Date.now(), count: 0 };
+    socket.on('sumo.input', (input) => { engine.sumoInput(socket.data.playerId, socket.id, input); });
+    socket.on('sumo.sync', () => {
+      const snapshot = engine.sumoSnapshot(socket.data.playerId, Boolean(socket.data.hostId && validHost(socket.data.hostId)));
+      if (snapshot) socket.emit('sumo.snapshot', snapshot);
+    });
     socket.use((_packet, next) => {
       if (Date.now() - rate.at >= 1000) rate = { at: Date.now(), count: 0 };
       if (++rate.count > 60) {

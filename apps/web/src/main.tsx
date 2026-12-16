@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import './styles/global.css';
-import { App } from './App';
+const App = lazy(() => import('./App').then((module) => ({ default: module.App })));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <Suspense fallback={<p role="status">Đang tải…</p>}>
+      <App />
+    </Suspense>
   </React.StrictMode>,
 );

@@ -18,6 +18,7 @@ Các game hiện có:
 - **Flappy Bird:** điều khiển chim vượt chướng ngại vật và đạt điểm mục tiêu.
 - **Mental Math:** trả lời câu hỏi tính nhẩm theo chế độ và độ khó host chọn.
 - **24 Game:** kết hợp các số và phép tính để tạo kết quả 24.
+- **Sumo Bumpers:** cùng đấu trên một sân, đạt 3 điểm được an toàn; tiếp tục đến khi đủ số suất host chọn, không có bot.
 
 ## Cách sử dụng
 
@@ -61,3 +62,5 @@ Mở web tại `http://localhost:5173`. Trang dành cho host ở `http://localho
 6. Host điều khiển các vòng tiếp theo và chốt kết quả từ màn hình quản trò.
 
 Sau khi mở phòng, cấu hình các vòng được khóa để mọi người cùng thi theo một giải đã công bố.
+
+Với **Sumo Bumpers**, tối đa 30 người đủ điều kiện cùng một sân. Người đạt 3 điểm được ghi nhận đi tiếp và xem các lượt còn lại. Khi đủ suất, game dừng để host chốt vòng. Nếu hết giờ trước khi đủ suất, host gia hạn để tiếp tục với điểm đã có.

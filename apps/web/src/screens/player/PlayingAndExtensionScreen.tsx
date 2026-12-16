@@ -49,6 +49,7 @@ export const PlayingAndExtensionScreen: React.FC<PlayingAndExtensionScreenProps>
   const isInterrupted = attempt.status === 'INTERRUPTED';
   const isDisconnected = player.connectionStatus === 'DISCONNECTED';
   const isFinished = player.personalResult?.resultStatus === 'FINISHED';
+  const sumoEliminated = player.board?.kind === 'sumo-bumpers' && player.board.matchComplete && player.board.qualified === false;
 
   const remainingMs = Math.max(0, attempt.endsAt - nowMs);
   const progressText = player.personalResult?.progressSummary ?? 'Đang sẵn sàng';
@@ -84,7 +85,7 @@ export const PlayingAndExtensionScreen: React.FC<PlayingAndExtensionScreenProps>
             Vòng {attempt.roundNumber}/{totalRounds}
           </span>
           <h1 style={{ fontSize: '1.35rem' }}>{game.name}</h1>
-          {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && <span className={getDifficultyBadgeClass(attempt.difficulty)}>
+          {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && attempt.gameKey !== 'sumo-bumpers' && <span className={getDifficultyBadgeClass(attempt.difficulty)}>
             {getDifficultyLabel(attempt.difficulty, attempt.gameKey, attempt.levelRef)}
           </span>}
           <span className="badge badge--cyan">{attempt.effectiveSlots} suất đi tiếp</span>
@@ -151,6 +152,7 @@ export const PlayingAndExtensionScreen: React.FC<PlayingAndExtensionScreenProps>
             </div>
           </div>
         ) : null}
+        {sumoEliminated ? <div className="status-banner status-banner--coral" role="status" style={{ marginBottom: 16 }}><strong style={{ fontSize: 'clamp(2.4rem, 7vw, 4rem)', fontWeight: 1000, color: 'var(--accent-coral)' }}>BỊ LOẠI</strong></div> : null}
 
         <p style={{ fontSize: '0.94rem', color: 'var(--text-secondary)', marginBottom: '14px', textAlign: 'center' }}>
           <strong>Mục tiêu:</strong> {game.objective}

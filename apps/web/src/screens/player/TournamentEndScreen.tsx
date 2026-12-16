@@ -162,7 +162,7 @@ export const TournamentEndScreen: React.FC<TournamentEndScreenProps> = ({
                     <div>
                       <div style={{ fontWeight: 800 }}>
                         Vòng {item.roundNumber} · {g.name}{' '}
-                        {item.gameKey !== 'mahjong' && item.gameKey !== 'tangram' && item.gameKey !== 'flow-connect' && item.gameKey !== 'flappy-bird' && <span className={getDifficultyBadgeClass(item.difficulty)} style={{ marginLeft: '6px' }}>
+                        {item.gameKey !== 'mahjong' && item.gameKey !== 'tangram' && item.gameKey !== 'flow-connect' && item.gameKey !== 'flappy-bird' && item.gameKey !== 'sumo-bumpers' && <span className={getDifficultyBadgeClass(item.difficulty)} style={{ marginLeft: '6px' }}>
                           {getDifficultyLabel(item.difficulty)}
                         </span>}
                       </div>

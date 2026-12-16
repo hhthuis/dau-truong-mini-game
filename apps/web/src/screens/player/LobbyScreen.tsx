@@ -119,7 +119,7 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({ snapshot, player }) =>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  {round.gameKey !== 'mahjong' && round.gameKey !== 'tangram' && round.gameKey !== 'flappy-bird' && <span className={getDifficultyBadgeClass(round.difficulty)}>
+                  {round.gameKey !== 'mahjong' && round.gameKey !== 'tangram' && round.gameKey !== 'flappy-bird' && round.gameKey !== 'sumo-bumpers' && <span className={getDifficultyBadgeClass(round.difficulty)}>
                     {getDifficultyLabel(round.difficulty, round.gameKey, round.levelRef)}
                   </span>}
                   <span className="badge badge--cyan tabular-nums">

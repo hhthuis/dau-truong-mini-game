@@ -101,7 +101,7 @@ export const HostConfigScreen: React.FC<HostConfigScreenProps> = ({
 
   const handleGameChange = (index: number, gameKey: GameKey) => {
     const cur = rounds[index];
-    const difficulty = (gameKey === 'mahjong' || gameKey === 'tangram' || gameKey === 'flappy-bird') ? 'medium' : cur.difficulty;
+    const difficulty = (gameKey === 'mahjong' || gameKey === 'tangram' || gameKey === 'flappy-bird' || gameKey === 'sumo-bumpers') ? 'medium' : cur.difficulty;
     const lvl = getDefaultLevelForDifficulty(gameKey, difficulty);
     const info = getGameInfo(gameKey);
     updateRound(index, {
@@ -529,7 +529,7 @@ export const HostConfigScreen: React.FC<HostConfigScreenProps> = ({
                     onChange={(e) =>
                       handleGameChange(index, e.target.value as GameKey)
                     }
-                    className="form-select"
+                    className={`form-select ${errors[`round.${index}.gameKey`] ? 'form-input--error' : ''}`.trim()}
                   >
                     {GAME_SELECTION_CATALOG.map((g) => (
                       <option
@@ -545,6 +545,7 @@ export const HostConfigScreen: React.FC<HostConfigScreenProps> = ({
                       </option>
                     ))}
                   </select>
+                  {errors[`round.${index}.gameKey`] ? <div className="form-error">{errors[`round.${index}.gameKey`]}</div> : null}
                 </div>
 
                 {/* CHỌN ĐỘ KHÓ DỄ / VỪA / KHÓ */}
@@ -626,7 +627,8 @@ export const HostConfigScreen: React.FC<HostConfigScreenProps> = ({
                   {errors[`round.${index}.targetScore`] ? <div className="form-error">{errors[`round.${index}.targetScore`]}</div> : null}
                   <div className="form-help">Host nhập số ống cần vượt qua để thắng.</div>
                 </div>}
-                {round.gameKey !== 'mahjong' && round.gameKey !== 'tangram' && round.gameKey !== 'flow-connect' && round.gameKey !== 'flappy-bird' && <div className="form-field">
+                {round.gameKey === 'sumo-bumpers' && <div className="form-field"><span className="form-label">Luật Sumo</span><div className="form-help">Không có bot. Đạt 3 điểm được AN TOÀN và rời sân; những người còn lại tiếp tục đến khi đủ số suất host chọn. Tối đa 30 người.</div></div>}
+                {round.gameKey !== 'mahjong' && round.gameKey !== 'tangram' && round.gameKey !== 'flow-connect' && round.gameKey !== 'flappy-bird' && round.gameKey !== 'sumo-bumpers' && <div className="form-field">
                   <span className="form-label">Mức độ khó</span>
                   <DifficultySelect
                     value={round.difficulty}
@@ -717,7 +719,7 @@ export const HostConfigScreen: React.FC<HostConfigScreenProps> = ({
                 >
                   <input
                     type="checkbox"
-                    disabled={isLocked}
+                    disabled={isLocked || round.gameKey === 'sumo-bumpers'}
                     checked={round.restartAllowed}
                     onChange={(e) =>
                       updateRound(index, { restartAllowed: e.target.checked })

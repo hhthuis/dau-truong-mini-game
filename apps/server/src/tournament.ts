@@ -1,5 +1,8 @@
 import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
+import { SumoMatch } from './games/sumoMatch.js';
+import { SUMO } from '../../../packages/game-rules/src/sumo/physics.js';
+import type { SumoInput, SumoSnapshot, SumoEvent } from '../../../packages/protocol/src/sumo.js';
 import type { DatabaseSync } from 'node:sqlite';
 import {
   buildTwoRoundTemplate,
@@ -182,6 +185,12 @@ export class Tournament {
   private state: State;
   private interval: ReturnType<typeof setInterval>;
   private lastBroadcast = 0;
+  private sumo: SumoMatch | null = null;
+  private sumoTimer: ReturnType<typeof setInterval>;
+  private sumoLastAt = 0;
+  private sumoAccumulator = 0;
+  private sumoPublishedAt = 0;
+  onSumo: (snapshot: SumoSnapshot, events: SumoEvent[]) => void = () => {};
   onChange: () => void = () => {};
   readonly now: () => number;
 
@@ -240,9 +249,93 @@ export class Tournament {
       }
     }, 50);
     this.interval.unref();
+    this.sumoTimer = setInterval(() => {
+      try { this.advanceSumo(); } catch { /* Qualification persistence is retried on the next tick. */ }
+    }, 1000 / 60);
+    this.sumoTimer.unref();
   }
   stop() {
     clearInterval(this.interval);
+    clearInterval(this.sumoTimer);
+  }
+
+  private ensureSumo() {
+    const attempt = this.current;
+    if (!attempt || attempt.snapshot.gameKey !== 'sumo-bumpers' || this.room.status !== 'IN_PROGRESS'
+      || !['COUNTDOWN', 'RUNNING', 'AWAITING_EXTENSION', 'CLOSING'].includes(attempt.snapshot.status)) return null;
+    if (this.sumo?.matchId !== attempt.snapshot.attemptId) {
+      if (attempt.initial.kind !== 'sumo-bumpers') return null;
+      const match = new SumoMatch(this.room.code);
+      match.beginTournament(attempt.members.map((id) => ({ id, name: this.state.players[id].name, socketId: this.state.players[id].socketId })),
+        attempt.snapshot.attemptId, attempt.initial.seed, attempt.snapshot.startsAt, attempt.snapshot.startsAt, attempt.snapshot.effectiveSlots);
+      this.sumo = match; this.sumoLastAt = this.now(); this.sumoAccumulator = 0;
+    }
+    return this.sumo;
+  }
+
+  sumoSnapshot(playerId?: string, host = false): SumoSnapshot | null {
+    if (!host && (!playerId || !this.state.players[playerId])) return null;
+    const match = this.ensureSumo();
+    if (!match) return null;
+    const snapshot = match.snapshot();
+    snapshot.inputEpoch = this.current!.snapshot.inputEpoch;
+    if (['AWAITING_EXTENSION', 'CLOSING'].includes(this.current!.snapshot.status)) snapshot.phase = 'paused';
+    return snapshot;
+  }
+
+  sumoInput(playerId: string | undefined, socketId: string, input: SumoInput) {
+    const p = playerId ? this.state.players[playerId] : null;
+    if (!p || p.socketId !== socketId || p.eligibility !== 'ELIGIBLE' || this.current?.snapshot.status !== 'RUNNING'
+      || this.now() >= this.current.snapshot.endsAt) return false;
+    if (input?.inputEpoch !== this.current.snapshot.inputEpoch) return false;
+    return this.ensureSumo()?.input(p.id, socketId, input) ?? false;
+  }
+
+  advanceSumo() {
+    const match = this.ensureSumo();
+    if (!match) { this.sumoLastAt = this.now(); return; }
+    const a = this.current!.snapshot;
+    const now = this.now();
+    for (const id of this.current!.members) match.connectParticipant(id, this.state.players[id].socketId);
+    if (a.status !== 'RUNNING' || now >= a.endsAt) {
+      this.sumoLastAt = now; this.sumoAccumulator = 0;
+      match.neutralize();
+      if (now - this.sumoPublishedAt >= 66) { this.sumoPublishedAt = now; this.onSumo(this.sumoSnapshot(undefined, true)!, []); }
+      return;
+    }
+    this.sumoAccumulator += Math.min(250, Math.max(0, now - this.sumoLastAt)); this.sumoLastAt = now;
+    while (this.sumoAccumulator >= SUMO.step * 1000) {
+      this.sumoAccumulator -= SUMO.step * 1000;
+      match.advance();
+      for (const id of this.current!.members) {
+        const p = this.state.players[id], body = match.players.get(id)!;
+        if (p.board?.kind === 'sumo-bumpers') {
+          const old = p.board;
+          const qualified = match.qualifiedIds.includes(id);
+          p.board = { ...old, score: body.score, round: match.round,
+            matchComplete: match.phase === 'results', qualified: qualified ? true : match.phase === 'results' ? false : null,
+            status: qualified ? 'won' : match.phase === 'results' ? 'lost' : 'playing' };
+          if (old.score !== body.score || old.round !== match.round || old.matchComplete !== p.board.matchComplete) p.revision++;
+        }
+      }
+      const newQualifiers = match.qualifiedIds.filter((id) => this.state.players[id].elapsed === null);
+      if (newQualifiers.length) {
+        this.atomic(() => {
+          for (const id of newQualifiers) {
+            const p = this.state.players[id];
+            p.elapsed = Math.max(0, match.qualificationTimes.get(id)! - a.startsAt);
+            p.finishOrder = ++this.state.order; p.finishedAt = Math.floor(now); p.eligibility = 'FINISHED';
+            this.db.prepare(`INSERT INTO round_results (attempt_id,participant_id,result_status,elapsed_ms,finish_order,progress_summary,finished_at) VALUES (?,?,'FINISHED',?,?,?,?)`)
+              .run(a.attemptId, id, p.elapsed, p.finishOrder, this.progress(p), p.finishedAt);
+            this.persistPlayer(p);
+          }
+          this.checkpoint();
+        });
+        this.onChange();
+      }
+      const events = match.events.splice(0);
+      if (match.tick % 2 === 0 || events.length) { this.sumoPublishedAt = now; this.onSumo(this.sumoSnapshot(undefined, true)!, events); }
+    }
   }
   get room() {
     return this.state.room;
@@ -475,6 +568,8 @@ export class Tournament {
           return percent(board.moveCount, 3);
         case 'mental-math':
           return percent(board.correctCount, board.totalQuestions);
+        case 'sumo-bumpers':
+          return percent(board.score, 3);
       }
     };
 
@@ -988,7 +1083,7 @@ export class Tournament {
     if (
       input.rounds.some(
         (r, i) =>
-          !['memory-match', 'water-sort', 'jigsaw', 'sliding-block', 'mahjong', 'tangram', 'flow-connect', 'schulte', 'unspool', 'flappy-bird', 'twenty-four', 'mental-math'].includes(r.gameKey) ||
+          !['memory-match', 'water-sort', 'jigsaw', 'sliding-block', 'mahjong', 'tangram', 'flow-connect', 'schulte', 'unspool', 'flappy-bird', 'twenty-four', 'mental-math', 'sumo-bumpers'].includes(r.gameKey) ||
           r.roundNumber !== i + 1 ||
           typeof r.restartAllowed !== 'boolean',
       )
@@ -1146,6 +1241,7 @@ export class Tournament {
     if (event === 'host.closeRound') {
       if (!a || !['RUNNING', 'CLOSING'].includes(a.status))
         throw new GameError('INVALID_STATE');
+      if (a.gameKey === 'sumo-bumpers' && this.finishers().length < a.effectiveSlots) throw new GameError('NOT_ENOUGH_FINISHERS');
       if (
         a.roundNumber < this.room.rounds.length &&
         this.finishers().length < 2
@@ -1188,6 +1284,7 @@ export class Tournament {
   private launch(roundNumber: number, members: string[], levelRef?: string) {
     if (members.length < 2) throw new GameError('NOT_ENOUGH_PLAYERS');
     const r = this.room.rounds[roundNumber - 1];
+    if (r.gameKey === 'sumo-bumpers' && members.length > 30) throw new GameError('INVALID_CONFIG');
     const storedRound = this.db
       .prepare('SELECT id FROM rounds WHERE tournament_id=? AND ordinal=?')
       .get(this.room.tournamentId, roundNumber);
@@ -1263,6 +1360,7 @@ export class Tournament {
     for (const id of members) {
       const p = this.state.players[id];
       p.board = structuredClone(board);
+      if (p.board.kind === 'sumo-bumpers') p.board.participantId = id;
       p.seq = 0;
       p.revision = 0;
       p.elapsed = null;
@@ -1296,8 +1394,9 @@ export class Tournament {
       this.onChange();
     }
     if (a.status !== 'RUNNING' || at < a.endsAt) return;
-    const insufficient =
-      a.roundNumber < this.room.rounds.length && this.finishers().length < 2;
+    const insufficient = a.gameKey === 'sumo-bumpers'
+      ? this.finishers().length < a.effectiveSlots
+      : a.roundNumber < this.room.rounds.length && this.finishers().length < 2;
     try {
       this.atomic(() => {
         if (insufficient) {

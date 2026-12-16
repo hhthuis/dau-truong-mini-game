@@ -98,6 +98,7 @@ function createSlidingBlock(difficulty: Difficulty, seed: number): { blocks: Sli
 }
 
 export function createM4Board(gameKey: GameKey, difficulty: Difficulty, levelRef: string, seed: number, schulteOptions?: SchulteOptions, flappyBirdOptions?: FlappyBirdOptions): GameBoardView {
+  if (gameKey === 'sumo-bumpers') return { kind: 'sumo-bumpers', seed, participantId: '', score: 0, targetScore: 3, round: 0, moveCount: 0, matchComplete: false, qualified: null, status: 'playing' };
   if (gameKey === 'mahjong') return createMahjongBoard(seed);
   if (gameKey === 'tangram') return createTangramBoard(seed);
   if (gameKey === 'flow-connect') return createFlowBoard(levelRef, seed);
@@ -228,6 +229,7 @@ export function resetM4Board(board: GameBoardView): GameBoardView {
 }
 
 export function isM4Won(board: GameBoardView): boolean {
+  if (board.kind === 'sumo-bumpers') return board.matchComplete && board.qualified === true;
   if (board.kind === 'flow-connect') return board.solved;
   if (board.kind === 'schulte') return isSchulteWon(board);
   if (board.kind === 'unspool') return isUnspoolWon(board);
@@ -244,6 +246,7 @@ export function isM4Won(board: GameBoardView): boolean {
 }
 
 export function m4Progress(board: GameBoardView): string {
+  if (board.kind === 'sumo-bumpers') return `${board.score}/3 điểm · Lượt ${board.round}${board.matchComplete ? (board.qualified ? ' · AN TOÀN' : ' · BỊ LOẠI') : ''}`;
   if (board.kind === 'flow-connect') return `${board.lines.filter((line) => line.length > 1).length} đường đã vẽ · ${board.size}×${board.size}`;
   if (board.kind === 'schulte') return schulteProgress(board);
   if (board.kind === 'unspool') return unspoolProgress(board);

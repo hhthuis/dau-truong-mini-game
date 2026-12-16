@@ -10,6 +10,7 @@ import { UnspoolStage } from './UnspoolStage';
 import { FlappyBirdStage } from './FlappyBirdStage';
 import { TwentyFourStage } from './TwentyFourStage';
 import { MentalMathStage } from './MentalMathStage';
+import { TournamentSumoStage } from './TournamentSumoStage';
 
 const DecantaStage = React.lazy(() => import('./DecantaStage'));
 const RushHourStage = React.lazy(() => import('./RushHourStage').then((module) => ({ default: module.RushHourStage })));
@@ -43,6 +44,7 @@ export const GameStage: React.FC<GameStageProps> = ({
   onRestart,
   nowMs = Date.now(),
 }) => {
+  if (board.kind === 'sumo-bumpers') return <TournamentSumoStage board={board} attemptId={attemptId} locked={locked} />;
   if (board.kind === 'water-sort') {
     return <div className="decanta-wrap">
       <React.Suspense fallback={<div className="lights-board-wrap" role="status">Đang tải bàn Water Sort…</div>}>

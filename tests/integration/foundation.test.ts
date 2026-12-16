@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, test, type TestContext } from 'node:test';
@@ -76,7 +76,8 @@ test('migrations and seeds are repeatable, survive reopen, enforce storage invar
   const { config } = fixture(t, 'demo');
   let db = openDatabase(config.databasePath);
   try {
-    assert.equal(migrate(db), 5);
+    const migrationCount = readdirSync(path.resolve('db/migrations')).filter((name) => /^\d+.*\.sql$/.test(name)).length;
+    assert.equal(migrate(db), migrationCount);
     assert.equal(migrate(db), 0);
     assert.equal(seedDemo(db, config), true);
     assert.equal(seedDemo(db, config), false);

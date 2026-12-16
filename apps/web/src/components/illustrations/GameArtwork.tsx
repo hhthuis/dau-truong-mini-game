@@ -6,6 +6,7 @@ interface GameArtworkProps {
 }
 
 const BACKGROUNDS: Record<GameKey, string> = {
+  'sumo-bumpers': 'linear-gradient(135deg, #49215f 0%, #b24e65 100%)',
   'memory-match': 'linear-gradient(135deg, #103c5c 0%, #166a8f 100%)',
   'water-sort': 'linear-gradient(135deg, #10493e 0%, #177861 100%)',
   jigsaw: 'linear-gradient(135deg, #3a206b 0%, #6838b8 100%)',
@@ -48,6 +49,14 @@ export const GameArtwork: React.FC<GameArtworkProps> = ({ gameKey }) => {
       >
         {/* Subtle arcade glow ring */}
         <circle cx="160" cy="100" r="82" fill="#ffffff" opacity="0.06" />
+        {gameKey === 'sumo-bumpers' && <g>
+          <ellipse cx="160" cy="145" rx="115" ry="30" fill="#f7dfb4" stroke="#eda06c" strokeWidth="8" />
+          <circle cx="123" cy="100" r="37" fill="#ff4d6d" stroke="#fff" strokeWidth="3" />
+          <circle cx="198" cy="100" r="37" fill="#4dabff" stroke="#fff" strokeWidth="3" />
+          <path d="M89 112h68m7 0h68" stroke="#ffd23f" strokeWidth="10" />
+          <circle cx="115" cy="89" r="5" fill="#241335" /><circle cx="132" cy="89" r="5" fill="#241335" />
+          <circle cx="190" cy="89" r="5" fill="#241335" /><circle cx="207" cy="89" r="5" fill="#241335" />
+        </g>}
 
         {gameKey === 'memory-match' && (
           <g>

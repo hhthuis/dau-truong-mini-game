@@ -4,6 +4,9 @@ import { tournamentService, type ServiceViewModel } from '../services/tournament
 let cachedSnapshot: ServiceViewModel = tournamentService.getViewModel();
 
 function subscribeStore(onStoreChange: () => void): () => void {
+  // The connection can finish while the app's lazy bundle/styles are loading.
+  // Catch up before React checks the snapshot after subscribing.
+  cachedSnapshot = tournamentService.getViewModel();
   return tournamentService.subscribe(() => {
     cachedSnapshot = tournamentService.getViewModel();
     onStoreChange();

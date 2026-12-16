@@ -1,4 +1,5 @@
 import { io, type Socket } from 'socket.io-client';
+import type { SumoInput, SumoSnapshot, SumoEvent } from '../../../../packages/protocol/src/sumo';
 import { createRequestId } from '../utils/requestId';
 import { buildFiveRoundTemplate, buildSevenRoundTemplate, buildTwoRoundTemplate } from '@game/game-rules';
 import {
@@ -33,6 +34,8 @@ export class RemoteTournamentService {
   private listeners = new Set<() => void>();
   private socket: Socket;
   private pendingMove = false;
+  private sumoListeners = new Set<(snapshot: SumoSnapshot | null, event?: SumoEvent) => void>();
+  private sumoSnapshot: SumoSnapshot | null = null;
   private asHost = window.location.pathname.startsWith('/host');
   private view: TournamentView;
 
@@ -78,6 +81,15 @@ export class RemoteTournamentService {
       clockOffsetMs: 0,
     };
     this.socket = io({ autoConnect: false, reconnection: true });
+    this.socket.on('sumo.snapshot', (snapshot: SumoSnapshot) => {
+      if (snapshot.matchId !== this.view.snapshot.currentAttempt?.attemptId) return;
+      if (this.sumoSnapshot?.matchId === snapshot.matchId && this.sumoSnapshot.tick > snapshot.tick) return;
+      this.sumoSnapshot = snapshot;
+      for (const listener of this.sumoListeners) listener(snapshot);
+    });
+    this.socket.on('sumo.event', (event: SumoEvent) => {
+      for (const listener of this.sumoListeners) listener(this.sumoSnapshot, event);
+    });
     this.socket.on('room.snapshot', (view: TournamentView) =>
       this.accept(view),
     );
@@ -128,6 +140,15 @@ export class RemoteTournamentService {
     } catch {
       return null;
     }
+  }
+  subscribeSumo(listener: (snapshot: SumoSnapshot | null, event?: SumoEvent) => void) {
+    this.sumoListeners.add(listener);
+    if (this.sumoSnapshot?.matchId === this.view.snapshot.currentAttempt?.attemptId) listener(this.sumoSnapshot);
+    this.socket.emit('sumo.sync');
+    return () => { this.sumoListeners.delete(listener); };
+  }
+  sendSumoInput(input: SumoInput) {
+    if (this.socket.connected) this.socket.emit('sumo.input', input);
   }
   private emit() {
     for (const listener of this.listeners) listener();

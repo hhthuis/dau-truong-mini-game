@@ -108,8 +108,9 @@ export const HostLiveScreen: React.FC<HostLiveScreenProps> = ({
   const isInterrupted = snapshot.status === 'IN_PROGRESS' && attempt?.status === 'INTERRUPTED';
   const isFinalZeroWinner = Boolean(isRoundClosed && isFinalRound && (attempt?.finishedCount ?? 0) === 0);
 
-  const canCloseRound = isRunning;
-  const closeDisabledReason = !isRunning ? 'Chỉ chốt khi vòng đang mở' : undefined;
+  const sumoWaitingForSlots = attempt?.gameKey === 'sumo-bumpers' && attempt.finishedCount < attempt.effectiveSlots;
+  const canCloseRound = isRunning && !sumoWaitingForSlots;
+  const closeDisabledReason = !isRunning ? 'Chỉ chốt khi vòng đang mở' : sumoWaitingForSlots ? 'Sumo đang chờ đủ số suất đi tiếp.' : undefined;
 
   return (
     <div style={{ display: 'grid', gap: '20px' }}>
@@ -134,7 +135,7 @@ export const HostLiveScreen: React.FC<HostLiveScreenProps> = ({
                     <span className="badge badge--cyan tabular-nums">
                       Vòng {attempt.roundNumber}/{snapshot.rounds.length} · {currentGame.name}
                     </span>
-                    {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && (
+                    {attempt.gameKey !== 'mahjong' && attempt.gameKey !== 'tangram' && attempt.gameKey !== 'flappy-bird' && attempt.gameKey !== 'sumo-bumpers' && (
                       <span className={getDifficultyBadgeClass(attempt.difficulty)}>
                         {getDifficultyLabel(attempt.difficulty, attempt.gameKey, attempt.levelRef)}
                       </span>
